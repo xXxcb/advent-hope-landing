@@ -1,14 +1,13 @@
 <script setup>
 /**
- * The App Store and Google Play buttons.
- * badge: dark buttons with the store's name, for the hero and the download page.
- * pill: plain "Download for iPhone / Android" buttons, for the end of the page.
+ * App Store / Google Play buttons. `badge` is the dark store-badge style, `pill` the plain one
+ * used in the CTA.
  */
 const props = defineProps({
   variant: { type: String, default: 'badge', validator: (value) => ['badge', 'pill'].includes(value) },
-  // A QR card's campaign code, passed on to Google Play.
+  // QR campaign code, forwarded to Google Play as the referrer
   code: { type: String, default: null },
-  // Show only one store (the download page, once it knows the phone).
+  // Show a single store (download page, once the platform is known)
   only: { type: String, default: null, validator: (value) => [null, 'ios', 'android'].includes(value) },
 })
 

@@ -1,7 +1,6 @@
 <script setup>
-/** The top bar: the logo, links to the page's sections, the other language and Get the app. */
 defineProps({
-  // On the download page only the logo and the language link are shown.
+  // Logo + language switch only (download page)
   minimal: { type: Boolean, default: false },
 })
 
@@ -83,7 +82,7 @@ const other = computed(() => (locale.value === 'fr' ? 'en' : 'fr'))
 
 .nav__links .nav__cta:hover { background: var(--teal); color: #FFFFFF; text-decoration: none; }
 
-/* On a phone the hero's store buttons are right below, so the bar keeps the logo and language. */
+/* The hero's store buttons are right below on phones, so drop the section links and CTA. */
 @media (max-width: 640px) {
   .nav { padding-top: 20px; padding-bottom: 20px; }
   .nav__section,

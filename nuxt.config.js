@@ -1,22 +1,20 @@
 import { createHash } from 'node:crypto'
 
 /**
- * The Content-Security-Policy of a built page, added as a <meta> tag by `nuxt generate`, as in the
- * admin: Nuxt writes small inline scripts into each page that change with every build, so their
- * hashes are worked out here and no other inline script can run. vercel.json sends the headers a
- * <meta> can't. The site calls no API: the QR scan is counted by the API before people get here.
+ * CSP <meta> for a prerendered page. Nuxt's inline scripts change every build, so they're hashed
+ * here. vercel.json sends the headers a meta tag can't.
  * @param {string} html
  */
 function contentSecurityPolicy(html) {
   const hashes = [...html.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g)]
-    // JSON and JSON-LD (the Schema.org data) are data that never runs, so they need no hash.
+    // JSON / JSON-LD blocks don't execute, no hash needed
     .filter(([, attributes]) => !/type="application\/(ld\+)?json"/.test(attributes))
     .map(([, , code]) => `'sha256-${createHash('sha256').update(code).digest('base64')}'`)
   return [
     "default-src 'self'",
     `script-src 'self' ${hashes.join(' ')}`,
     "style-src 'self' 'unsafe-inline'",
-    // Vite puts the smallest font files into the CSS as data: links.
+    // Vite inlines small font files as data: URIs
     "font-src 'self' data:",
     "img-src 'self' data:",
     "connect-src 'self'",
@@ -35,13 +33,11 @@ if (!process.env.NUXT_PUBLIC_APP_STORE_URL) {
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-01',
 
-  // A static site: `nuxt generate` renders every page to HTML, so it works on any static host.
+  // Static site via `nuxt generate`
   ssr: true,
 
   modules: [
     '@nuxtjs/i18n',
-    // Nuxt SEO: robots.txt and the robots meta tag, sitemap.xml, the default head tags (canonical,
-    // Open Graph, title template), Schema.org data, share images, and a check of internal links.
     '@nuxtjs/robots',
     '@nuxtjs/sitemap',
     'nuxt-seo-utils',
@@ -50,8 +46,7 @@ export default defineNuxtConfig({
     'nuxt-link-checker',
   ],
 
-  // What the SEO modules build on: the address, the name, and the " · " in "Privacy policy · Advent Hope".
-  // The description of each language is nuxtSiteConfig in i18n/locales.
+  // Used by the SEO modules. Per-locale descriptions: nuxtSiteConfig in the locale files.
   site: {
     url: SITE_URL,
     name: 'Advent Hope',
@@ -59,20 +54,17 @@ export default defineNuxtConfig({
     separator: '·',
   },
 
-  // The download page only opens a store, so search engines leave it out (a noindex tag, and it isn't
-  // in the sitemap). It stays crawlable, so they can see the tag.
+  // noindex rather than Disallow, so crawlers can actually see the noindex
   routeRules: {
     '/download': { robots: false },
     '/fr/download': { robots: false },
   },
 
   sitemap: {
-    // One sitemap.xml for both languages, each page with its other-language address (hreflang),
-    // instead of one per language behind a redirect, which a static host can't serve.
+    // One sitemap.xml with hreflang alternates. Per-locale sitemaps put /sitemap.xml behind a
+    // redirect, which doesn't work on a static host.
     sitemaps: false,
-    // Plain XML, without the page that styles it for people.
     xsl: false,
-    // Built with the pages: no server code.
     zeroRuntime: true,
   },
 
@@ -81,22 +73,19 @@ export default defineNuxtConfig({
       type: 'Organization',
       name: 'Advent Hope',
       url: SITE_URL,
-      logo: '/apple-touch-icon.png',
+      logo: '/icon-512.png',
       email: 'hello@getadventhope.app',
       parentOrganization: { '@type': 'Organization', 'name': 'North Bay Adventist Church' },
     },
   },
 
   ogImage: {
-    // The usual share image size (1.91:1); the module's default is 1200 by 600.
-    defaults: { width: 1200, height: 630 },
-    // Every page is built ahead of time, so the images are files and no server is needed.
+    defaults: { width: 1200, height: 630 }, // module default is 1200×600
     zeroRuntime: true,
   },
 
 
-  // The fonts are served from here, not Google, like the admin: Inter for text, Plus Jakarta Sans
-  // for headings, Cormorant Garamond Italic for scripture.
+  // Self-hosted: Inter (body), Plus Jakarta Sans (headings), Cormorant Garamond italic (scripture)
   css: [
     '@fontsource/inter/400.css',
     '@fontsource/inter/500.css',
@@ -109,13 +98,10 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      // Only public values here: this config is shipped to the browser. Each can be set with its
-      // NUXT_PUBLIC_… variable when running `nuxt generate`.
-      // NUXT_PUBLIC_APP_STORE_URL: the app's App Store page, once it is listed.
+      // Public: shipped to the browser. Override with NUXT_PUBLIC_* at build time.
+      // TODO: real App Store URL once the app is listed (NUXT_PUBLIC_APP_STORE_URL)
       appStoreUrl: 'https://apps.apple.com/app/id0000000000',
-      // NUXT_PUBLIC_PLAY_STORE_URL: the Android app id is org.adventhope.advent_hope.
       playStoreUrl: 'https://play.google.com/store/apps/details?id=org.adventhope.advent_hope',
-      // NUXT_PUBLIC_CONTACT_EMAIL: where the privacy, terms and delete-account pages send people.
       contactEmail: 'hello@getadventhope.app',
     },
   },
@@ -126,8 +112,11 @@ export default defineNuxtConfig({
         { name: 'theme-color', content: '#1F4E5A' },
       ],
       link: [
-        { rel: 'icon', type: 'image/png', href: '/brand/dove-navy.png' },
+        // Made from the mobile app's launcher icon (assets/launcher/icon.png)
+        { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+        { rel: 'icon', type: 'image/png', href: '/favicon-96x96.png', sizes: '96x96' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+        { rel: 'manifest', href: '/site.webmanifest' },
       ],
     },
   },
@@ -135,7 +124,6 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       routes: ['/', '/download', '/privacy', '/terms', '/delete-account'].flatMap((path) => [path, `/fr${path === '/' ? '' : path}`]),
-      // A page that fails here stops the build, instead of a deploy with pages missing.
       failOnError: true,
     },
     hooks: {
@@ -147,7 +135,7 @@ export default defineNuxtConfig({
           const meta = `<meta http-equiv="Content-Security-Policy" content="${contentSecurityPolicy(route.contents)}">`
           route.contents = route.contents.replace(charset, charset + meta)
         } catch (error) {
-          // Thrown errors are only logged; a route's error counts (failOnError).
+          // Nitro only logs thrown errors here; route.error fails the route
           route.error = error
         }
       },
@@ -161,9 +149,7 @@ export default defineNuxtConfig({
       { code: 'fr', language: 'fr-CA', name: 'Français', file: 'fr.json' },
     ],
     defaultLocale: 'en',
-    // English at /, French at /fr. A French phone opening / is sent to /fr by a script at the top of
-    // the home page (app/utils/language.js), not by the module's own detection, which switches the
-    // language too late on a built page.
+    // Browser language redirect is handled by utils/language.js instead
     strategy: 'prefix_except_default',
     detectBrowserLanguage: false,
   },

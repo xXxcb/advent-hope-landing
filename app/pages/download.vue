@@ -1,12 +1,10 @@
 <script setup>
-// Where the QR cards lead. The card's link is the API's /q/<code>, which counts the scan for the
-// admin and redirects here with ?c=<code>. On a phone this page opens the right store straight
-// away (Google Play gets the code as its referrer); on a computer it shows both stores.
+// QR cards hit the API's /q/<code> (counts the scan), which redirects here with ?c=<code>.
+// Phones go straight to their store; desktops see both buttons.
 const { t } = useI18n()
 const localePath = useLocalePath()
 
-// "Get Advent Hope" already names the app, so the title has no " · Advent Hope". Search engines
-// leave this page out (routeRules in nuxt.config.js).
+// No " · Advent Hope" suffix, the title already has it. noindex is set in routeRules.
 useHead({ titleTemplate: '%s' })
 useSeoMeta({
   title: () => t('meta.downloadTitle'),
@@ -17,8 +15,7 @@ defineOgImage('Dawn', { title: t('meta.downloadTitle'), description: t('download
 const route = useRoute()
 const config = useRuntimeConfig().public
 
-// Only in the built page: a script at the top of it opens the store before the rest loads (see
-// storeRedirectScript). nuxt.config.js adds its hash to the page's Content-Security-Policy.
+// Inline redirect, server-rendered only (see storeRedirectScript). Its CSP hash is added at build.
 if (import.meta.server) {
   useHead({
     script: [{
@@ -28,7 +25,7 @@ if (import.meta.server) {
   })
 }
 
-// Both stay null in the built page: the phone and the code are only known in the browser.
+// Only known client-side
 const code = ref(null)
 /** @type {import('vue').Ref<'ios' | 'android' | 'other' | null>} */
 const platform = ref(null)
@@ -37,7 +34,7 @@ const links = useStoreLinks(code)
 const phone = computed(() => platform.value === 'ios' || platform.value === 'android')
 
 onMounted(() => {
-  // When the page was loaded, the script has already looked, and sent a phone to its store.
+  // Full page load: the inline script already ran (and redirected phones)
   const found = window.adventHopeDownload
   delete window.adventHopeDownload
   if (found) {
@@ -45,7 +42,7 @@ onMounted(() => {
     platform.value = found.platform
     return
   }
-  // Otherwise the visitor came from another page of the site, so this page has to do it.
+  // Client-side navigation: no inline script, do it here
   code.value = campaignCode(route.query.c)
   platform.value = detectPlatform({
     userAgent: navigator.userAgent,

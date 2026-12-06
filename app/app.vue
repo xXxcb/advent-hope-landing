@@ -1,5 +1,5 @@
 <script setup>
-// <html lang>, and links to the page in the other language for search engines.
+// html lang + hreflang links
 const head = useLocaleHead({ lang: true, seo: true })
 
 useHead(() => ({

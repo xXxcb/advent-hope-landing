@@ -1,8 +1,7 @@
 <script setup>
 /**
- * The sunrise over the hills from the app's Today screen, along the bottom of its parent (which
- * must be position: relative). The sun rises once when the page opens; never with reduced motion.
- * The front hill takes --sky-ground (teal by default), so it can meet the section below.
+ * Sunrise and hills, pinned to the bottom of a position: relative parent.
+ * --sky-ground sets the front hill colour (teal by default).
  */
 </script>
 
@@ -10,14 +9,14 @@
   <div class="sky" aria-hidden="true">
     <svg class="sky__sun" viewBox="0 0 520 300">
       <defs>
-        <!-- The light around the sun fades out smoothly, with no rings. -->
+        <!-- glow -->
         <radialGradient id="dawn-glow" cx="260" cy="250" r="260" gradientUnits="userSpaceOnUse">
           <stop class="sky__gold" offset="0.3" stop-opacity="0.42" />
           <stop class="sky__gold" offset="0.55" stop-opacity="0.2" />
           <stop class="sky__gold" offset="0.8" stop-opacity="0.07" />
           <stop class="sky__gold" offset="1" stop-opacity="0" />
         </radialGradient>
-        <!-- The sun itself, with a soft edge. -->
+        <!-- sun, soft edge -->
         <radialGradient id="dawn-sun" cx="260" cy="250" r="96" gradientUnits="userSpaceOnUse">
           <stop class="sky__gold" offset="0.8" />
           <stop class="sky__gold" offset="1" stop-opacity="0" />
@@ -48,7 +47,7 @@
   pointer-events: none;
 }
 
-/* The sun sits on the back hill: its centre is 170/420 of the sky's height above the bottom. */
+/* Sun centre sits 170/420 of the sky height above the bottom, on the back hill. */
 .sky__sun {
   position: absolute;
   left: 50%;

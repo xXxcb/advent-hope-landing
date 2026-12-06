@@ -1,7 +1,7 @@
 <script setup>
 /**
- * A picture of the app's Today screen (CombinedHome in the app's designs) in a phone, as one image
- * for screen readers. The date is today's, filled in once the page is open.
+ * Mockup of the app's Today screen. Screen readers get it as a single image.
+ * The date is filled in on mount.
  */
 const { t, locale } = useI18n()
 
@@ -27,7 +27,7 @@ const tabs = computed(() => [
             <stop offset="0" stop-color="#F7F5EE" />
             <stop offset="1" stop-color="#F2DDB3" />
           </linearGradient>
-          <!-- The light around the sun fades out smoothly, like the hero's (DawnSky). -->
+          <!-- glow + sun, same as DawnSky -->
           <radialGradient id="phone-glow" cx="300" cy="300" r="140" gradientUnits="userSpaceOnUse">
             <stop offset="0.3" stop-color="#E3A33B" stop-opacity="0.4" />
             <stop offset="0.6" stop-color="#E3A33B" stop-opacity="0.16" />

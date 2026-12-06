@@ -1,7 +1,7 @@
 <script setup>
 /**
- * The line icons from the app's designs (24×24, 1.8 stroke), drawn in the text colour.
- * apple and play are solid shapes. Icons are decoration: give the button or link its own label.
+ * Line icons, 24×24 with a 1.8 stroke, in currentColor (apple and play are filled).
+ * Decorative only: label the button or link itself.
  */
 const props = defineProps({
   name: { type: String, required: true },

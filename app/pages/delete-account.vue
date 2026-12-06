@@ -1,6 +1,6 @@
 <script setup>
-// How to delete an account. Google Play asks for this page: it must work without the app.
-// The text is in components/legal/DeleteAccountEn.vue and DeleteAccountFr.vue: change both, and the date here.
+// Required by Google Play: account deletion must be possible without the app.
+// Copy: components/legal/DeleteAccountEn.vue + DeleteAccountFr.vue. Bump `updated` when it changes.
 const { t, locale } = useI18n()
 
 useSeoMeta({

@@ -17,8 +17,8 @@
   "hero": {
     "eyebrow": "A daily devotion · Prayer when you need it",
     "title": "A little hope, every morning.",
-    "body": "Read or listen to a short devotion each day. When life feels heavy, ask for prayer, and our prayer team will pray for you by name.",
-    "note": "No account needed to read. In English and French."
+    "body": "Each day brings a short devotion you can read or listen to. When life feels heavy, send us a prayer request, and someone on our team will pray for you by name.",
+    "note": "You can read without an account, in English or French."
   },
   "stores": {
     "label": "Download Advent Hope",
@@ -34,7 +34,7 @@
     "verse": "“His compassions fail not. They are new every morning.”",
     "reference": "Lamentations 3:22–23",
     "greeting": "Good morning, Maria",
-    "devotionLabel": "Today’s devotion · 6 min",
+    "devotionLabel": "Today’s devotion · 4 min",
     "devotionTitle": "New every morning",
     "devotionStart": "Some mornings start heavy. Jeremiah knew that feeling, and still he wrote…",
     "continue": "Continue reading",
@@ -45,25 +45,25 @@
   },
   "inside": {
     "eyebrow": "Inside the app",
-    "title": "A quiet moment with God, made simple.",
+    "title": "A quiet few minutes with God.",
     "devotionTitle": "Today’s devotion",
-    "devotionBody": "A few minutes of reading each day, or press play and listen.",
-    "prayerTitle": "A prayer, in a real voice",
-    "prayerBody": "Tell us what’s on your heart. Our prayer team often answers with a voice prayer recorded just for you.",
-    "talkTitle": "A call or a Bible study",
-    "talkBody": "Would you rather talk, or study the Bible with someone? Just ask.",
-    "churchTitle": "A church near you",
+    "devotionBody": "Read it before the day gets busy, or press play and listen.",
+    "prayerTitle": "Prayers you can listen to",
+    "prayerBody": "Send a request whenever you need to. Often whoever prays for you records the prayer, so you can hear it in their own voice.",
+    "talkTitle": "Someone to talk to",
+    "talkBody": "If you’d rather talk, or read the Bible with someone, ask in the app and we’ll be in touch.",
+    "churchTitle": "Your nearest church",
     "churchBody": "See the Seventh-day Adventist church closest to you, with its service times."
   },
   "prayer": {
-    "title": "Asking for prayer is simple.",
+    "title": "How a prayer request works",
     "body": "You don’t need the right words. A few lines is enough.",
-    "step1Title": "Share what’s on your heart",
-    "step1Body": "Write a request in the app. You can keep your name to yourself.",
-    "step2Title": "Our prayer team prays",
-    "step2Body": "Real people read every request and pray for you. Only the Advent Hope prayer team reads them.",
-    "step3Title": "Hear a prayer for you",
-    "step3Body": "Listen to a voice prayer recorded for you, with the words written out below."
+    "step1Title": "Write to us",
+    "step1Body": "Use the Prayer tab in the app. Giving your name is up to you.",
+    "step2Title": "We pray",
+    "step2Body": "A member of our prayer team reads it and prays over it. Nobody outside the team sees your request.",
+    "step3Title": "Hear the prayer",
+    "step3Body": "If they recorded it, it’s waiting in the app, with the words written out underneath."
   },
   "cta": {
     "title": "Start with today’s devotion.",

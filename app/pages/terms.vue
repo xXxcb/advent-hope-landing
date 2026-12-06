@@ -1,6 +1,6 @@
 <script setup>
-// The terms of use. The app links here from its sign-in screen (WebPages.terms in the mobile app).
-// The text is in components/legal/TermsEn.vue and TermsFr.vue: change both, and the date here.
+// Linked from the app's sign-in screen (WebPages.terms).
+// Copy: components/legal/TermsEn.vue + TermsFr.vue. Bump `updated` when it changes.
 const { t, locale } = useI18n()
 
 useSeoMeta({

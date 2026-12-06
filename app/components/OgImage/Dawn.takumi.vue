@@ -1,15 +1,12 @@
 <script setup>
-/**
- * The picture shown when a page is shared (og:image), 1200 by 630, in the hero's look: the dawn sky,
- * the title, and the sun over the hills. nuxt-og-image renders it to a PNG when the site is built.
- * Its text uses Inter, which the module brings; the site's own fonts don't reach the renderer.
- */
+// og:image template (1200×630), rendered at build time by nuxt-og-image.
+// Uses Inter because that's the font the module bundles; our @fontsource fonts don't reach the renderer.
 const props = defineProps({
   title: { type: String, default: 'A little hope, every morning.' },
   description: { type: String, default: 'A short devotion each day, and a prayer team who will pray for you by name.' },
 })
 
-// The sun and hills of DawnSky.vue, drawn for this size.
+// Same sun and hills as DawnSky.vue, resized
 const sky = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460">
 <defs>
 <radialGradient id="g" cx="930" cy="310" r="220" gradientUnits="userSpaceOnUse">

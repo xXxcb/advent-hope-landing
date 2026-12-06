@@ -1,5 +1,4 @@
 <script setup>
-/** The bottom of every page: who runs Advent Hope, the privacy and terms pages, the other language. */
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const switchLocalePath = useSwitchLocalePath()

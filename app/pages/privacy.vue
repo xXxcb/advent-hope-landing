@@ -1,6 +1,6 @@
 <script setup>
-// The privacy policy. The app links here (WebPages.privacy in the mobile app), and both stores ask for it.
-// The text is in components/legal/PrivacyEn.vue and PrivacyFr.vue: change both, and the date here.
+// Linked from the app (WebPages.privacy) and required by both stores.
+// Copy: components/legal/PrivacyEn.vue + PrivacyFr.vue. Bump `updated` when it changes.
 const { t, locale } = useI18n()
 
 useSeoMeta({

@@ -1,11 +1,11 @@
-/* The app's palette (advent-hope-mobile CLAUDE.md, Brand). Use these, never raw hex, in components. */
+/* Brand palette, shared with the mobile app. */
 :root {
   --teal: #1F4E5A;
   --teal-deep: #12333B;
   --olive: #7A8B4F;
   --olive-deep: #5E6E36;
   --gold: #E3A33B;
-  /* Gold for small text on teal: --gold itself is only 4.1:1 there. */
+  /* --gold is only 4.1:1 on teal, so small text uses this. */
   --gold-light: #F2C978;
   --gold-text: #8A5A12;
   --sage: #A9C2B8;
@@ -86,7 +86,7 @@ a:hover { color: var(--olive-deep); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* Long text: the privacy, terms and delete-account pages. */
+/* Legal pages */
 .prose {
   max-width: 760px;
   font-size: 17px;

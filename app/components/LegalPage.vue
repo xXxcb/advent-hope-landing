@@ -1,11 +1,8 @@
 <script setup>
-/**
- * The frame of the privacy, terms and delete-account pages: the top bar, the title and the date the
- * text last changed, the text itself (the slot, styled by .prose in main.css), and the footer.
- */
+// Shared layout for the legal pages. Slot content is styled by .prose (main.css).
 const props = defineProps({
   title: { type: String, required: true },
-  // The day the text last changed, as YYYY-MM-DD. Change it with the text.
+  // YYYY-MM-DD, bump whenever the text changes
   updated: { type: String, required: true },
 })
 
@@ -40,7 +37,7 @@ const date = computed(() => new Intl.DateTimeFormat(locale.value === 'fr' ? 'fr-
   background: linear-gradient(180deg, var(--cream) 0%, var(--golden-sky) 100%);
 }
 
-/* The same column as the text (.prose), so the title lines up with it. */
+/* Match the .prose column */
 .legal__heading {
   max-width: 760px;
   padding-top: 32px;

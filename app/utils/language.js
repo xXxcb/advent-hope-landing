@@ -1,18 +1,13 @@
-// Which language to show someone who opens the home page at /.
+// Sends French browsers from / to /fr, unless they picked English (ah_locale cookie).
 //
-// English is at /, French at /fr. A visitor whose phone or browser prefers French is sent to /fr once
-// they open /, unless they chose English with the language link. That choice is kept in a cookie.
-//
-// This is done by a small script at the top of the English home page, before the app's JavaScript
-// starts, not by @nuxtjs/i18n's browser language detection: on a built page, that switches the
-// language while Vue takes over the English page, which leaves the links pointing to English pages.
+// Done with an inline script rather than @nuxtjs/i18n's detectBrowserLanguage: on the prerendered
+// page, i18n switches locale during hydration and the links keep their English hrefs.
 
 export const LANGUAGE_COOKIE = 'ah_locale'
 
 /**
- * The language to show: the one chosen with the language link, else the first of the browser's
- * languages the site has, else null (English).
- * It stands alone (no outside names), because languageRedirectScript() copies its source.
+ * Cookie first, then the first browser language we support. Self-contained because
+ * languageRedirectScript() inlines it.
  * @param {string} cookie document.cookie
  * @param {readonly string[]} languages navigator.languages
  * @param {string} cookieKey
@@ -29,7 +24,6 @@ export function chooseLanguage(cookie, languages, cookieKey) {
 }
 
 /**
- * Keeps the language someone picked with the language link, for a year.
  * @param {'en' | 'fr'} code
  */
 export function rememberLanguage(code) {
@@ -37,7 +31,7 @@ export function rememberLanguage(code) {
 }
 
 /**
- * The inline script at the top of the English home page: sends a French visitor to /fr.
+ * Inline <head> script for the English home page.
  * @returns {string}
  */
 export function languageRedirectScript() {

@@ -17,8 +17,8 @@
   "hero": {
     "eyebrow": "Une méditation chaque jour · La prière quand vous en avez besoin",
     "title": "Un peu d’espérance, chaque matin.",
-    "body": "Lisez ou écoutez une courte méditation chaque jour. Quand la vie semble lourde, demandez une prière : notre équipe de prière priera pour vous, par votre nom.",
-    "note": "Aucun compte n’est nécessaire pour lire. En français et en anglais."
+    "body": "Chaque jour, une courte méditation à lire ou à écouter. Quand la vie semble lourde, envoyez-nous une demande de prière : quelqu’un de notre équipe priera pour vous, par votre nom.",
+    "note": "Vous pouvez lire sans compte, en français ou en anglais."
   },
   "stores": {
     "label": "Télécharger Advent Hope",
@@ -34,7 +34,7 @@
     "verse": "« Ses compassions ne sont pas à leur terme ; elles se renouvellent chaque matin. »",
     "reference": "Lamentations 3:22–23",
     "greeting": "Bonjour, Maria",
-    "devotionLabel": "Méditation du jour · 6 min",
+    "devotionLabel": "Méditation du jour · 4 min",
     "devotionTitle": "Nouvelles chaque matin",
     "devotionStart": "Certains matins commencent lourdement. Jérémie connaissait ce sentiment, et pourtant il a écrit…",
     "continue": "Continuer la lecture",
@@ -45,25 +45,25 @@
   },
   "inside": {
     "eyebrow": "Dans l’application",
-    "title": "Un moment paisible avec Dieu, tout simplement.",
+    "title": "Quelques minutes paisibles avec Dieu.",
     "devotionTitle": "La méditation du jour",
-    "devotionBody": "Quelques minutes de lecture chaque jour, ou appuyez sur lecture et écoutez.",
-    "prayerTitle": "Une prière, de vive voix",
-    "prayerBody": "Dites-nous ce qui vous tient à cœur. Notre équipe de prière répond souvent par une prière enregistrée rien que pour vous.",
-    "talkTitle": "Un appel ou une étude biblique",
-    "talkBody": "Vous préférez parler, ou étudier la Bible avec quelqu’un ? Il suffit de demander.",
+    "devotionBody": "Lisez-la avant que la journée ne s’emballe, ou appuyez sur lecture et écoutez.",
+    "prayerTitle": "Des prières à écouter",
+    "prayerBody": "Envoyez une demande quand vous en avez besoin. Souvent, la personne qui prie pour vous enregistre sa prière : vous l’entendez de sa propre voix.",
+    "talkTitle": "Quelqu’un à qui parler",
+    "talkBody": "Si vous préférez parler, ou lire la Bible avec quelqu’un, demandez-le dans l’application et nous vous contacterons.",
     "churchTitle": "Une Église près de chez vous",
     "churchBody": "Voyez l’Église adventiste du septième jour la plus proche de chez vous, avec ses heures de culte."
   },
   "prayer": {
-    "title": "Demander une prière, c’est simple.",
+    "title": "Comment se passe une demande de prière",
     "body": "Pas besoin de trouver les bons mots. Quelques lignes suffisent.",
-    "step1Title": "Confiez ce qui vous tient à cœur",
-    "step1Body": "Écrivez votre demande dans l’application. Vous pouvez garder votre nom pour vous.",
-    "step2Title": "Notre équipe de prière prie",
-    "step2Body": "De vraies personnes lisent chaque demande et prient pour vous. Seule l’équipe de prière d’Advent Hope les lit.",
-    "step3Title": "Écoutez une prière pour vous",
-    "step3Body": "Écoutez une prière enregistrée pour vous, avec ses paroles écrites juste en dessous."
+    "step1Title": "Écrivez-nous",
+    "step1Body": "Passez par l’onglet Prière de l’application. Donner votre nom est facultatif.",
+    "step2Title": "Nous prions",
+    "step2Body": "Un membre de notre équipe de prière la lit et prie pour vous. Personne en dehors de l’équipe ne voit votre demande.",
+    "step3Title": "Écoutez la prière",
+    "step3Body": "Si elle a été enregistrée, elle vous attend dans l’application, avec ses paroles écrites juste en dessous."
   },
   "cta": {
     "title": "Commencez par la méditation du jour.",

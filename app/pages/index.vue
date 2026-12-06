@@ -1,14 +1,12 @@
 <script setup>
-// The landing page: direction 1, "Dawn", from the landing page directions canvas.
 const { t, locale } = useI18n()
 
-// The English page only: sends a French visitor to /fr before the rest loads (see language.js).
+// English page only: redirect French browsers to /fr before hydration (see utils/language.js).
 if (import.meta.server && locale.value === 'en') {
   useHead({ script: [{ innerHTML: languageRedirectScript(), tagPriority: 'critical' }] })
 }
 
-// The home page puts the name first: "Advent Hope · A little hope, every morning". The SEO modules
-// fill in the Open Graph and Twitter tags from the title and description.
+// Brand first on the home page. OG/Twitter tags are filled in by nuxt-seo-utils.
 useHead({ titleTemplate: '%siteName %separator %s' })
 useSeoMeta({
   title: () => t('meta.title'),
@@ -99,7 +97,7 @@ const steps = computed(() => [1, 2, 3].map((number) => ({
 </template>
 
 <style scoped>
-/* Hero: the morning sky, with the sunrise and hills along its bottom (DawnSky). */
+/* Hero */
 .hero {
   position: relative;
   overflow: hidden;
@@ -299,7 +297,7 @@ const steps = computed(() => [1, 2, 3].map((number) => ({
   line-height: 1.6;
 }
 
-/* Download, and the footer */
+/* CTA + footer */
 .cta,
 .page-end { background: var(--cream); }
 
