@@ -1,0 +1,97 @@
+{
+  "nuxtSiteConfig": {
+    "description": "A short devotion to read or listen to each day, and a prayer team who will pray for you by name. From a North Bay Adventist Church outreach ministry, in English and French."
+  },
+  "meta": {
+    "title": "A little hope, every morning",
+    "description": "A short devotion to read or listen to each day, and a prayer team who will pray for you by name. From a North Bay Adventist Church outreach ministry, in English and French.",
+    "downloadTitle": "Get Advent Hope"
+  },
+  "nav": {
+    "label": "Main",
+    "home": "Advent Hope, home",
+    "inside": "Inside the app",
+    "prayer": "Prayer",
+    "getApp": "Get the app"
+  },
+  "hero": {
+    "eyebrow": "A daily devotion · Prayer when you need it",
+    "title": "A little hope, every morning.",
+    "body": "Read or listen to a short devotion each day. When life feels heavy, ask for prayer, and our prayer team will pray for you by name.",
+    "note": "No account needed to read. In English and French."
+  },
+  "stores": {
+    "label": "Download Advent Hope",
+    "appStoreSmall": "Download on the",
+    "appStore": "App Store",
+    "playSmall": "Get it on",
+    "play": "Google Play",
+    "iphone": "Download for iPhone",
+    "android": "Download for Android"
+  },
+  "phone": {
+    "label": "The app’s Today screen: a sunrise, today’s verse and today’s devotion",
+    "verse": "“His compassions fail not. They are new every morning.”",
+    "reference": "Lamentations 3:22–23",
+    "greeting": "Good morning, Maria",
+    "devotionLabel": "Today’s devotion · 6 min",
+    "devotionTitle": "New every morning",
+    "devotionStart": "Some mornings start heavy. Jeremiah knew that feeling, and still he wrote…",
+    "continue": "Continue reading",
+    "tabToday": "Today",
+    "tabDevotions": "Devotions",
+    "tabPrayer": "Prayer",
+    "tabYou": "You"
+  },
+  "inside": {
+    "eyebrow": "Inside the app",
+    "title": "A quiet moment with God, made simple.",
+    "devotionTitle": "Today’s devotion",
+    "devotionBody": "A few minutes of reading each day, or press play and listen.",
+    "prayerTitle": "A prayer, in a real voice",
+    "prayerBody": "Tell us what’s on your heart. Our prayer team often answers with a voice prayer recorded just for you.",
+    "talkTitle": "A call or a Bible study",
+    "talkBody": "Would you rather talk, or study the Bible with someone? Just ask.",
+    "churchTitle": "A church near you",
+    "churchBody": "See the Seventh-day Adventist church closest to you, with its service times."
+  },
+  "prayer": {
+    "title": "Asking for prayer is simple.",
+    "body": "You don’t need the right words. A few lines is enough.",
+    "step1Title": "Share what’s on your heart",
+    "step1Body": "Write a request in the app. You can keep your name to yourself.",
+    "step2Title": "Our prayer team prays",
+    "step2Body": "Real people read every request and pray for you. Only the Advent Hope prayer team reads them.",
+    "step3Title": "Hear a prayer for you",
+    "step3Body": "Listen to a voice prayer recorded for you, with the words written out below."
+  },
+  "cta": {
+    "title": "Start with today’s devotion.",
+    "body": "Did someone from a local Adventist church visit you? Scan the card they left, or download the app here."
+  },
+  "footer": {
+    "copyright": "© {year} Advent Hope, a North Bay Adventist Church outreach ministry",
+    "otherLanguage": "Français",
+    "label": "Site",
+    "privacy": "Privacy",
+    "terms": "Terms"
+  },
+  "download": {
+    "openingIos": "Opening the App Store…",
+    "openingAndroid": "Opening Google Play…",
+    "openingBody": "Advent Hope will be there, ready to install.",
+    "notOpening": "Nothing happened?",
+    "desktopTitle": "Advent Hope is an app for your phone.",
+    "desktopBody": "Open this page on your iPhone or Android phone, or search for “Advent Hope” in your phone’s app store.",
+    "learnMore": "Learn more about Advent Hope"
+  },
+  "legal": {
+    "updated": "Last updated {date}",
+    "privacyTitle": "Privacy policy",
+    "privacyDescription": "What Advent Hope keeps about you, who sees it, and how to delete it.",
+    "termsTitle": "Terms of use",
+    "termsDescription": "The terms for using the Advent Hope app and website.",
+    "deleteTitle": "Delete your account",
+    "deleteDescription": "How to delete your Advent Hope account, and what is deleted with it."
+  }
+}

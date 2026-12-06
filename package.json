@@ -1,0 +1,32 @@
+{
+  "name": "advent-hope-landing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt generate",
+    "generate": "nuxt generate",
+    "preview": "npx serve .output/public",
+    "postinstall": "nuxt prepare",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/plus-jakarta-sans": "^5.3.0",
+    "@nuxtjs/i18n": "^10.7.0",
+    "@nuxtjs/robots": "^6.2.4",
+    "@nuxtjs/sitemap": "^8.6.2",
+    "@takumi-rs/core": "^2.22.1",
+    "nuxt": "^4.7.0",
+    "nuxt-link-checker": "^5.3.0",
+    "nuxt-og-image": "^6.10.4",
+    "nuxt-schema-org": "^6.4.3",
+    "nuxt-seo-utils": "^8.6.1",
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.3"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.7"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "nuxtSiteConfig": {
+    "description": "Une courte méditation à lire ou à écouter chaque jour, et une équipe de prière qui priera pour vous, par votre nom. Une application d’un ministère de rayonnement de l’Église adventiste de North Bay, en français et en anglais."
+  },
+  "meta": {
+    "title": "Un peu d’espérance, chaque matin",
+    "description": "Une courte méditation à lire ou à écouter chaque jour, et une équipe de prière qui priera pour vous, par votre nom. Une application d’un ministère de rayonnement de l’Église adventiste de North Bay, en français et en anglais.",
+    "downloadTitle": "Obtenir Advent Hope"
+  },
+  "nav": {
+    "label": "Menu principal",
+    "home": "Advent Hope, accueil",
+    "inside": "Dans l’application",
+    "prayer": "Prière",
+    "getApp": "Obtenir l’application"
+  },
+  "hero": {
+    "eyebrow": "Une méditation chaque jour · La prière quand vous en avez besoin",
+    "title": "Un peu d’espérance, chaque matin.",
+    "body": "Lisez ou écoutez une courte méditation chaque jour. Quand la vie semble lourde, demandez une prière : notre équipe de prière priera pour vous, par votre nom.",
+    "note": "Aucun compte n’est nécessaire pour lire. En français et en anglais."
+  },
+  "stores": {
+    "label": "Télécharger Advent Hope",
+    "appStoreSmall": "Télécharger dans l’",
+    "appStore": "App Store",
+    "playSmall": "Disponible sur",
+    "play": "Google Play",
+    "iphone": "Télécharger pour iPhone",
+    "android": "Télécharger pour Android"
+  },
+  "phone": {
+    "label": "L’écran Aujourd’hui de l’application : un lever de soleil, le verset du jour et la méditation du jour",
+    "verse": "« Ses compassions ne sont pas à leur terme ; elles se renouvellent chaque matin. »",
+    "reference": "Lamentations 3:22–23",
+    "greeting": "Bonjour, Maria",
+    "devotionLabel": "Méditation du jour · 6 min",
+    "devotionTitle": "Nouvelles chaque matin",
+    "devotionStart": "Certains matins commencent lourdement. Jérémie connaissait ce sentiment, et pourtant il a écrit…",
+    "continue": "Continuer la lecture",
+    "tabToday": "Aujourd’hui",
+    "tabDevotions": "Méditations",
+    "tabPrayer": "Prière",
+    "tabYou": "Moi"
+  },
+  "inside": {
+    "eyebrow": "Dans l’application",
+    "title": "Un moment paisible avec Dieu, tout simplement.",
+    "devotionTitle": "La méditation du jour",
+    "devotionBody": "Quelques minutes de lecture chaque jour, ou appuyez sur lecture et écoutez.",
+    "prayerTitle": "Une prière, de vive voix",
+    "prayerBody": "Dites-nous ce qui vous tient à cœur. Notre équipe de prière répond souvent par une prière enregistrée rien que pour vous.",
+    "talkTitle": "Un appel ou une étude biblique",
+    "talkBody": "Vous préférez parler, ou étudier la Bible avec quelqu’un ? Il suffit de demander.",
+    "churchTitle": "Une Église près de chez vous",
+    "churchBody": "Voyez l’Église adventiste du septième jour la plus proche de chez vous, avec ses heures de culte."
+  },
+  "prayer": {
+    "title": "Demander une prière, c’est simple.",
+    "body": "Pas besoin de trouver les bons mots. Quelques lignes suffisent.",
+    "step1Title": "Confiez ce qui vous tient à cœur",
+    "step1Body": "Écrivez votre demande dans l’application. Vous pouvez garder votre nom pour vous.",
+    "step2Title": "Notre équipe de prière prie",
+    "step2Body": "De vraies personnes lisent chaque demande et prient pour vous. Seule l’équipe de prière d’Advent Hope les lit.",
+    "step3Title": "Écoutez une prière pour vous",
+    "step3Body": "Écoutez une prière enregistrée pour vous, avec ses paroles écrites juste en dessous."
+  },
+  "cta": {
+    "title": "Commencez par la méditation du jour.",
+    "body": "Quelqu’un d’une Église adventiste de votre région vous a rendu visite ? Scannez la carte qu’on vous a laissée, ou téléchargez l’application ici."
+  },
+  "footer": {
+    "copyright": "© {year} Advent Hope, un ministère de rayonnement de l’Église adventiste de North Bay",
+    "otherLanguage": "English",
+    "label": "Site",
+    "privacy": "Confidentialité",
+    "terms": "Conditions"
+  },
+  "download": {
+    "openingIos": "Ouverture de l’App Store…",
+    "openingAndroid": "Ouverture de Google Play…",
+    "openingBody": "Advent Hope vous y attend, prête à installer.",
+    "notOpening": "Rien ne s’est passé ?",
+    "desktopTitle": "Advent Hope est une application pour votre téléphone.",
+    "desktopBody": "Ouvrez cette page sur votre iPhone ou votre téléphone Android, ou cherchez « Advent Hope » dans la boutique d’applications de votre téléphone.",
+    "learnMore": "En savoir plus sur Advent Hope"
+  },
+  "legal": {
+    "updated": "Dernière mise à jour : {date}",
+    "privacyTitle": "Politique de confidentialité",
+    "privacyDescription": "Ce qu’Advent Hope conserve à votre sujet, qui le voit et comment le supprimer.",
+    "termsTitle": "Conditions d’utilisation",
+    "termsDescription": "Les conditions d’utilisation de l’application et du site Advent Hope.",
+    "deleteTitle": "Supprimer votre compte",
+    "deleteDescription": "Comment supprimer votre compte Advent Hope, et ce qui est supprimé avec lui."
+  }
+}
