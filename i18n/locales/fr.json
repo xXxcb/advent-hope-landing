@@ -73,6 +73,7 @@
     "copyright": "© {year} Advent Hope, un ministère de rayonnement de l’Église adventiste de North Bay",
     "otherLanguage": "English",
     "label": "Site",
+    "support": "Assistance",
     "privacy": "Confidentialité",
     "terms": "Conditions"
   },
@@ -93,5 +94,34 @@
     "termsDescription": "Les conditions d’utilisation de l’application et du site Advent Hope.",
     "deleteTitle": "Supprimer votre compte",
     "deleteDescription": "Comment supprimer votre compte Advent Hope, et ce qui est supprimé avec lui."
+  },
+  "support": {
+    "title": "Assistance",
+    "description": "Une question sur l’application Advent Hope ? Écrivez-nous et nous vous répondrons par courriel.",
+    "intro": "Quelque chose ne fonctionne pas dans l’application, ou vous avez une question sur votre compte ? Écrivez-nous ici et nous vous répondrons par courriel.",
+    "delete": "Vous pouvez aussi {link} vous-même, dans l’application.",
+    "deleteLink": "supprimer votre compte",
+    "prayer": "Pour une demande de prière, utilisez plutôt l’onglet Prière de l’application : c’est ainsi qu’elle parvient à notre équipe de prière.",
+    "name": "Votre nom",
+    "email": "Votre courriel",
+    "emailHint": "Nous l’utiliserons seulement pour vous répondre.",
+    "message": "Message",
+    "messageHint": "Si quelque chose ne fonctionne pas, dites-nous quel téléphone vous avez.",
+    "send": "Envoyer le message",
+    "sending": "Envoi…",
+    "privacy": "Nous utilisons votre nom et votre courriel seulement pour vous répondre. Pour en savoir plus, voyez notre {link}.",
+    "privacyLink": "politique de confidentialité",
+    "sentTitle": "Merci, votre message est parti.",
+    "sentBody": "Nous vous répondrons à {email}.",
+    "another": "Écrire un autre message",
+    "errors": {
+      "tooFast": "C’était rapide ! Attendez quelques secondes, puis appuyez de nouveau sur Envoyer.",
+      "expired": "Cette page est ouverte depuis un moment. Appuyez de nouveau sur Envoyer.",
+      "emailLimit": "Vous avez envoyé quelques messages dans la dernière heure. Attendez un peu avant d’en envoyer un autre.",
+      "busy": "Nous avons reçu beaucoup de messages aujourd’hui. Réessayez demain.",
+      "tooMany": "Trop de messages depuis cette connexion. Réessayez plus tard.",
+      "invalid": "Vérifiez le formulaire. Le message doit compter au moins 10 caractères et pas plus de 3 liens.",
+      "generic": "Votre message n’a pas pu être envoyé. Vérifiez votre connexion et réessayez."
+    }
   }
 }

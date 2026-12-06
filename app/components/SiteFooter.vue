@@ -11,6 +11,7 @@ const year = new Date().getFullYear()
   <footer class="footer container">
     <span>{{ t('footer.copyright', { year }) }}</span>
     <nav class="footer__links" :aria-label="t('footer.label')">
+      <NuxtLink :to="localePath('/support')">{{ t('footer.support') }}</NuxtLink>
       <NuxtLink :to="localePath('/privacy')">{{ t('footer.privacy') }}</NuxtLink>
       <NuxtLink :to="localePath('/terms')">{{ t('footer.terms') }}</NuxtLink>
       <NuxtLink :to="switchLocalePath(other)" :lang="other" :hreflang="other" @click="rememberLanguage(other)">{{ t('footer.otherLanguage') }}</NuxtLink>

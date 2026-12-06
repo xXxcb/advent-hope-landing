@@ -2,13 +2,13 @@
 // Shared layout for the legal pages. Slot content is styled by .prose (main.css).
 const props = defineProps({
   title: { type: String, required: true },
-  // YYYY-MM-DD, bump whenever the text changes
-  updated: { type: String, required: true },
+  // YYYY-MM-DD, bump whenever the text changes. Leave out on pages that aren't a policy (support).
+  updated: { type: String, default: '' },
 })
 
 const { t, locale } = useI18n()
 
-const date = computed(() => new Intl.DateTimeFormat(locale.value === 'fr' ? 'fr-CA' : 'en-CA', {
+const date = computed(() => props.updated && new Intl.DateTimeFormat(locale.value === 'fr' ? 'fr-CA' : 'en-CA', {
   dateStyle: 'long',
   timeZone: 'UTC',
 }).format(new Date(`${props.updated}T00:00:00Z`)))
@@ -20,7 +20,7 @@ const date = computed(() => new Intl.DateTimeFormat(locale.value === 'fr' ? 'fr-
       <SiteNav minimal />
       <div class="legal__heading container">
         <h1 class="legal__title">{{ title }}</h1>
-        <p class="legal__updated">{{ t('legal.updated', { date }) }}</p>
+        <p v-if="date" class="legal__updated">{{ t('legal.updated', { date }) }}</p>
       </div>
     </header>
     <main class="legal__text container prose">

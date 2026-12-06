@@ -5,18 +5,22 @@ The website for Advent Hope, each page in English and French (under `/fr`):
 - `/`: the page about the app. A browser that prefers French is sent to `/fr`, unless the visitor
   chose English with the language link (`app/utils/language.js`).
 - `/download`: where the QR cards lead.
+- `/support`: a contact form, and the "Support URL" for the App Store. Messages go to the API
+  (`POST /api/v1/support` in advent-hope-api), which emails them to its `SUPPORT_EMAIL`. The address
+  is never in the page. Bots are kept out by a hidden field, a proof of work the page solves in the
+  background (`app/utils/support.js`) and the API's limits; see the API's README, "Support form".
 - `/privacy`, `/terms`: the app links to both from its sign-in screen, and the stores ask for them.
 - `/delete-account`: Google Play asks for a page that explains how to delete an account without the app.
 
 It is a static site, built with Nuxt 4, Vue 3 and plain JavaScript. `npm run build` writes every
-page to `.output/public`, which any static host can serve. The site calls no API.
+page to `.output/public`, which any static host can serve. Only the support form calls the API.
 
 ## Working on it
 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm test           # the store and QR code helpers (Vitest)
+npm test           # the store, language and support form helpers (Vitest)
 npm run build      # the site, in .output/public
 npm run preview    # serves .output/public
 ```
@@ -36,6 +40,7 @@ Set these when running `npm run build`. They end up in the pages, so put nothing
 | `NUXT_PUBLIC_PLAY_STORE_URL` | The app's Google Play page | `https://play.google.com/store/apps/details?id=org.adventhope.advent_hope` |
 | `NUXT_PUBLIC_CONTACT_EMAIL` | The address the privacy, terms and delete-account pages give | `hello@getadventhope.app` |
 | `NUXT_PUBLIC_SITE_URL` | Where the site is: the canonical links, `sitemap.xml`, `robots.txt` and share images use it | `https://getadventhope.app` |
+| `NUXT_PUBLIC_API_URL` | The API, for the support form. Its `CORS_ORIGINS` must list this site's address. For local work, `http://localhost:8000` | `https://api.getadventhope.app` |
 | `NUXT_SITE_INDEXABLE` | `false` keeps the whole build out of search engines. Set it for Vercel's Preview environment. | Indexable |
 
 ## Search engines and sharing

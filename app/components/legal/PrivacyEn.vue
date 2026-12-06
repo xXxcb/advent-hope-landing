@@ -93,6 +93,10 @@ const localePath = useLocalePath()
     scan a QR card, we count the scan, but we don’t learn who you are from it. Our servers keep
     standard logs, such as IP addresses, to keep them secure.
   </p>
+  <p>
+    If you write to us on the support page, your name, email and message are sent by email to the people
+    who build and look after the app, so they can answer you. We don’t keep them in our database.
+  </p>
 
   <h2>Who helps us run Advent Hope</h2>
   <p>We use a few services to run the app. They handle your information only to provide their service to us.</p>
@@ -101,7 +105,7 @@ const localePath = useLocalePath()
     <li>Railway runs our servers.</li>
     <li>Cloudflare stores recordings.</li>
     <li>Vercel hosts this website and our team’s admin site.</li>
-    <li>An email service sends sign-in codes and the messages to churches.</li>
+    <li>An email service sends sign-in codes, support messages and the messages to churches.</li>
     <li>Google Firebase delivers notifications and crash reports.</li>
     <li>ElevenLabs cleans up and writes out recorded prayers.</li>
     <li>Apple and Google sign you in, if you choose to sign in with them.</li>

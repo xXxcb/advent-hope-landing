@@ -73,6 +73,7 @@
     "copyright": "© {year} Advent Hope, a North Bay Adventist Church outreach ministry",
     "otherLanguage": "Français",
     "label": "Site",
+    "support": "Support",
     "privacy": "Privacy",
     "terms": "Terms"
   },
@@ -93,5 +94,34 @@
     "termsDescription": "The terms for using the Advent Hope app and website.",
     "deleteTitle": "Delete your account",
     "deleteDescription": "How to delete your Advent Hope account, and what is deleted with it."
+  },
+  "support": {
+    "title": "Support",
+    "description": "Questions about the Advent Hope app? Send us a message and we’ll write back by email.",
+    "intro": "Something not working in the app, or a question about your account? Write to us here and we’ll answer by email.",
+    "delete": "You can also {link} yourself, in the app.",
+    "deleteLink": "delete your account",
+    "prayer": "For a prayer request, please use the Prayer tab in the app, so it reaches our prayer team.",
+    "name": "Your name",
+    "email": "Your email",
+    "emailHint": "We’ll only use it to reply to you.",
+    "message": "Message",
+    "messageHint": "If something isn’t working, tell us what phone you have.",
+    "send": "Send message",
+    "sending": "Sending…",
+    "privacy": "We use your name and email only to answer you. More in our {link}.",
+    "privacyLink": "privacy policy",
+    "sentTitle": "Thanks, your message is on its way.",
+    "sentBody": "We’ll reply to {email}.",
+    "another": "Write another message",
+    "errors": {
+      "tooFast": "That was quick! Please wait a few seconds and press Send again.",
+      "expired": "This page has been open a while. Please press Send again.",
+      "emailLimit": "You’ve sent a few messages in the last hour. Please wait a bit before sending another.",
+      "busy": "We’ve had a lot of messages today. Please try again tomorrow.",
+      "tooMany": "Too many messages from this connection. Please try again later.",
+      "invalid": "Please check the form. A message needs at least 10 characters and no more than 3 links.",
+      "generic": "Your message couldn’t be sent. Check your connection and try again."
+    }
   }
 }

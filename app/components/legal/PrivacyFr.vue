@@ -103,6 +103,11 @@ const localePath = useLocalePath()
     pas qui vous êtes. Nos serveurs gardent des journaux habituels, comme les adresses IP, pour leur
     sécurité.
   </p>
+  <p>
+    Si vous nous écrivez sur la page d’assistance, votre nom, votre courriel et votre message sont envoyés
+    par courriel aux personnes qui conçoivent et entretiennent l’application, pour qu’elles puissent vous
+    répondre. Nous ne les gardons pas dans notre base de données.
+  </p>
 
   <h2>Les services qui nous aident</h2>
   <p>
@@ -114,7 +119,7 @@ const localePath = useLocalePath()
     <li>Railway fait fonctionner nos serveurs.</li>
     <li>Cloudflare stocke les enregistrements.</li>
     <li>Vercel héberge ce site et le site d’administration de notre équipe.</li>
-    <li>Un service de courriel envoie les codes de connexion et les messages aux Églises.</li>
+    <li>Un service de courriel envoie les codes de connexion, les messages d’assistance et les messages aux Églises.</li>
     <li>Google Firebase envoie les notifications et reçoit les rapports de plantage.</li>
     <li>ElevenLabs nettoie et transcrit les prières enregistrées.</li>
     <li>Apple et Google vous connectent, si vous choisissez de vous connecter avec eux.</li>

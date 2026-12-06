@@ -17,7 +17,8 @@ function contentSecurityPolicy(html) {
     // Vite inlines small font files as data: URIs
     "font-src 'self' data:",
     "img-src 'self' data:",
-    "connect-src 'self'",
+    // The support form posts to the API
+    `connect-src 'self' ${new URL(API_URL).origin}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
@@ -25,6 +26,8 @@ function contentSecurityPolicy(html) {
 }
 
 const SITE_URL = process.env.NUXT_PUBLIC_SITE_URL || 'https://getadventhope.app'
+// The API (advent-hope-api). Its CORS_ORIGINS must include this site's address.
+const API_URL = (process.env.NUXT_PUBLIC_API_URL || 'https://api.getadventhope.app').replace(/\/+$/, '')
 
 if (!process.env.NUXT_PUBLIC_APP_STORE_URL) {
   console.warn('NUXT_PUBLIC_APP_STORE_URL is not set: the App Store buttons use a placeholder link.')
@@ -103,6 +106,7 @@ export default defineNuxtConfig({
       appStoreUrl: 'https://apps.apple.com/app/id0000000000',
       playStoreUrl: 'https://play.google.com/store/apps/details?id=org.adventhope.advent_hope',
       contactEmail: 'hello@getadventhope.app',
+      apiUrl: API_URL,
     },
   },
 
@@ -123,7 +127,7 @@ export default defineNuxtConfig({
 
   nitro: {
     prerender: {
-      routes: ['/', '/download', '/privacy', '/terms', '/delete-account'].flatMap((path) => [path, `/fr${path === '/' ? '' : path}`]),
+      routes: ['/', '/download', '/support', '/privacy', '/terms', '/delete-account'].flatMap((path) => [path, `/fr${path === '/' ? '' : path}`]),
       failOnError: true,
     },
     hooks: {
