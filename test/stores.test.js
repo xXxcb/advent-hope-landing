@@ -75,6 +75,15 @@ describe('storeRedirectScript', () => {
     return window
   }
 
+  it('before launch, only reads the code and never opens a store', () => {
+    const window = {}
+    const location = { search: '?c=nb24food', replace(url) { window.openedStore = url } }
+    const navigator = { userAgent: 'Mozilla/5.0 (Linux; Android 15; Pixel 9)', platform: '', maxTouchPoints: 0 }
+    runInNewContext(storeRedirectScript(links, { redirect: false }), { window, location, navigator, URL, URLSearchParams })
+    expect(window.openedStore).toBeUndefined()
+    expect(window.adventHopeDownload).toMatchObject({ code: 'nb24food', platform: 'android' })
+  })
+
   it('sends an Android phone to Google Play with the code', () => {
     const window = visit('?c=nb24food', 'Mozilla/5.0 (Linux; Android 15; Pixel 9)')
     expect(window.openedStore).toBe(`${PLAY}&referrer=utm_source%3Dqr_card%26utm_medium%3Dcard%26utm_campaign%3Dnb24food`)

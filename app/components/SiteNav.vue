@@ -9,6 +9,8 @@ const localePath = useLocalePath()
 const switchLocalePath = useSwitchLocalePath()
 
 const other = computed(() => (locale.value === 'fr' ? 'en' : 'fr'))
+// No "Get the app" before launch (see nuxt.config.js)
+const { launched } = useRuntimeConfig().public
 </script>
 
 <template>
@@ -23,7 +25,7 @@ const other = computed(() => (locale.value === 'fr' ? 'en' : 'fr'))
         <a href="#prayer" class="nav__section">{{ t('nav.prayer') }}</a>
       </template>
       <NuxtLink :to="switchLocalePath(other)" :lang="other" :hreflang="other" @click="rememberLanguage(other)">{{ t('footer.otherLanguage') }}</NuxtLink>
-      <NuxtLink v-if="!minimal" :to="localePath('/download')" class="nav__cta">{{ t('nav.getApp') }}</NuxtLink>
+      <NuxtLink v-if="!minimal && launched" :to="localePath('/download')" class="nav__cta">{{ t('nav.getApp') }}</NuxtLink>
     </div>
   </nav>
 </template>

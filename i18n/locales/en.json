@@ -27,7 +27,12 @@
     "playSmall": "Get it on",
     "play": "Google Play",
     "iphone": "Download for iPhone",
-    "android": "Download for Android"
+    "android": "Download for Android",
+    "soonLabel": "Advent Hope is coming soon",
+    "appStoreSoon": "Coming soon to the",
+    "playSoon": "Coming soon to",
+    "iphoneSoon": "Coming soon for iPhone",
+    "androidSoon": "Coming soon for Android"
   },
   "phone": {
     "label": "The app’s Today screen: a sunrise, today’s verse and today’s devotion",
@@ -67,7 +72,9 @@
   },
   "cta": {
     "title": "Start with today’s devotion.",
-    "body": "Did someone from a local Adventist church visit you? Scan the card they left, or download the app here."
+    "body": "Did someone from a local Adventist church visit you? Scan the card they left, or download the app here.",
+    "soonTitle": "Coming soon to your phone.",
+    "soonBody": "Advent Hope will be in the App Store and Google Play soon."
   },
   "footer": {
     "copyright": "© {year} Advent Hope, a North Bay Adventist Church outreach ministry",
@@ -84,7 +91,10 @@
     "notOpening": "Nothing happened?",
     "desktopTitle": "Advent Hope is an app for your phone.",
     "desktopBody": "Open this page on your iPhone or Android phone, or search for “Advent Hope” in your phone’s app store.",
-    "learnMore": "Learn more about Advent Hope"
+    "learnMore": "Learn more about Advent Hope",
+    "soonTitle": "Advent Hope is almost here.",
+    "soonBody": "We’re finishing the app. It will be in the App Store and Google Play soon.",
+    "soonCard": "Keep your card and scan it again in a little while."
   },
   "legal": {
     "updated": "Last updated {date}",

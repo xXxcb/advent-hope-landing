@@ -1,7 +1,7 @@
 <script setup>
 /**
  * App Store / Google Play buttons. `badge` is the dark store-badge style, `pill` the plain one
- * used in the CTA.
+ * used in the CTA. Before launch (runtime config `launched`) they are plain "Coming soon" labels.
  */
 const props = defineProps({
   variant: { type: String, default: 'badge', validator: (value) => ['badge', 'pill'].includes(value) },
@@ -12,30 +12,37 @@ const props = defineProps({
 })
 
 const links = useStoreLinks(() => props.code)
+const { launched } = useRuntimeConfig().public
+const tag = launched ? 'a' : 'span'
 </script>
 
 <template>
-  <div class="stores" :class="`stores--${variant}`" role="group" :aria-label="$t('stores.label')">
-    <a v-if="only !== 'android'" :href="links.appStore" class="store store--primary">
+  <div
+    class="stores"
+    :class="[`stores--${variant}`, { 'stores--soon': !launched }]"
+    role="group"
+    :aria-label="launched ? $t('stores.label') : $t('stores.soonLabel')"
+  >
+    <component :is="tag" v-if="only !== 'android'" :href="launched ? links.appStore : undefined" class="store store--primary">
       <template v-if="variant === 'badge'">
         <AppIcon name="apple" :size="26" />
         <span class="store__text">
-          <span class="store__small">{{ $t('stores.appStoreSmall') }}</span>
+          <span class="store__small">{{ launched ? $t('stores.appStoreSmall') : $t('stores.appStoreSoon') }}</span>
           <span class="store__name">{{ $t('stores.appStore') }}</span>
         </span>
       </template>
-      <template v-else>{{ $t('stores.iphone') }}</template>
-    </a>
-    <a v-if="only !== 'ios'" :href="links.playStore" class="store store--secondary">
+      <template v-else>{{ launched ? $t('stores.iphone') : $t('stores.iphoneSoon') }}</template>
+    </component>
+    <component :is="tag" v-if="only !== 'ios'" :href="launched ? links.playStore : undefined" class="store store--secondary">
       <template v-if="variant === 'badge'">
         <AppIcon name="google-play" :size="24" />
         <span class="store__text">
-          <span class="store__small">{{ $t('stores.playSmall') }}</span>
+          <span class="store__small">{{ launched ? $t('stores.playSmall') : $t('stores.playSoon') }}</span>
           <span class="store__name">{{ $t('stores.play') }}</span>
         </span>
       </template>
-      <template v-else>{{ $t('stores.android') }}</template>
-    </a>
+      <template v-else>{{ launched ? $t('stores.android') : $t('stores.androidSoon') }}</template>
+    </component>
   </div>
 </template>
 
@@ -98,4 +105,14 @@ const links = useStoreLinks(() => props.code)
 }
 
 .stores--pill .store--secondary:hover { background: var(--teal); color: var(--cream); }
+
+/* Before launch: labels, not buttons */
+.stores--soon .store,
+.stores--soon .store:hover {
+  transform: none;
+  border: 1.5px dashed var(--teal);
+  background: transparent;
+  color: var(--teal);
+  cursor: default;
+}
 </style>

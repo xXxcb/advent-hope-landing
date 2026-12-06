@@ -14,6 +14,9 @@ useSeoMeta({
 })
 defineOgImage('Dawn', { title: t('hero.title'), description: t('hero.body') })
 
+// Before launch the closing section says "coming soon" (see nuxt.config.js)
+const { launched } = useRuntimeConfig().public
+
 const features = computed(() => [
   { icon: 'book', title: t('inside.devotionTitle'), body: t('inside.devotionBody') },
   { icon: 'candle', title: t('inside.prayerTitle'), body: t('inside.prayerBody') },
@@ -83,8 +86,8 @@ const steps = computed(() => [1, 2, 3].map((number) => ({
       <section class="cta" aria-labelledby="cta-title">
         <div class="cta__layout container">
           <img src="/brand/dove-navy.png" alt="" width="58" height="80" class="cta__dove">
-          <h2 id="cta-title" class="section-title">{{ t('cta.title') }}</h2>
-          <p class="cta__body">{{ t('cta.body') }}</p>
+          <h2 id="cta-title" class="section-title">{{ launched ? t('cta.title') : t('cta.soonTitle') }}</h2>
+          <p class="cta__body">{{ launched ? t('cta.body') : t('cta.soonBody') }}</p>
           <StoreButtons variant="pill" class="cta__stores" />
         </div>
       </section>

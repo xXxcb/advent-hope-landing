@@ -29,8 +29,12 @@ const SITE_URL = process.env.NUXT_PUBLIC_SITE_URL || 'https://getadventhope.app'
 // The API (advent-hope-api). Its CORS_ORIGINS must include this site's address.
 const API_URL = (process.env.NUXT_PUBLIC_API_URL || 'https://api.getadventhope.app').replace(/\/+$/, '')
 
-if (!process.env.NUXT_PUBLIC_APP_STORE_URL) {
-  console.warn('NUXT_PUBLIC_APP_STORE_URL is not set: the App Store buttons use a placeholder link.')
+// Until launch, the store buttons say "Coming soon" and /download doesn't send phones to the stores.
+// Build with NUXT_PUBLIC_LAUNCHED=true once the app is live in both stores.
+const LAUNCHED = process.env.NUXT_PUBLIC_LAUNCHED === 'true'
+
+if (LAUNCHED && !process.env.NUXT_PUBLIC_APP_STORE_URL) {
+  throw new Error('NUXT_PUBLIC_LAUNCHED is true but NUXT_PUBLIC_APP_STORE_URL is not set: the App Store buttons would use a placeholder link.')
 }
 
 export default defineNuxtConfig({
@@ -102,7 +106,8 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       // Public: shipped to the browser. Override with NUXT_PUBLIC_* at build time.
-      // TODO: real App Store URL once the app is listed (NUXT_PUBLIC_APP_STORE_URL)
+      launched: LAUNCHED,
+      // Placeholder until the app is listed (NUXT_PUBLIC_APP_STORE_URL); required to launch
       appStoreUrl: 'https://apps.apple.com/app/id0000000000',
       playStoreUrl: 'https://play.google.com/store/apps/details?id=org.adventhope.advent_hope',
       contactEmail: 'hello@getadventhope.app',

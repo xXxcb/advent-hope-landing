@@ -55,9 +55,10 @@ export function storeFor(platform, links) {
  * also the only reliable time to read ?c=: during hydration of the prerendered page Nuxt briefly
  * swaps the URL for /download without the query. Result goes to window.adventHopeDownload.
  * @param {{ appStore: string, playStore: string }} links
+ * @param {{ redirect?: boolean }} [options] redirect: false before launch, to only read the code
  * @returns {string}
  */
-export function storeRedirectScript(links) {
+export function storeRedirectScript(links, { redirect = true } = {}) {
   // escape < so a URL can't close the <script>
   const json = (value) => JSON.stringify(value).replace(/</g, '\\u003c')
   return `(function () {
@@ -65,7 +66,6 @@ export function storeRedirectScript(links) {
   var platform = (${detectPlatform})({ userAgent: navigator.userAgent, platform: navigator.platform, maxTouchPoints: navigator.maxTouchPoints });
   var links = { appStore: ${json(links.appStore)}, playStore: (${playStoreLink})(${json(links.playStore)}, code) };
   var store = (${storeFor})(platform, links);
-  window.adventHopeDownload = { code: code, platform: platform, links: links };
-  if (store) location.replace(store);
+  window.adventHopeDownload = { code: code, platform: platform, links: links };${redirect ? '\n  if (store) location.replace(store);' : ''}
 })()`
 }

@@ -1,25 +1,30 @@
 <script setup>
 // QR cards hit the API's /q/<code> (counts the scan), which redirects here with ?c=<code>.
-// Phones go straight to their store; desktops see both buttons.
+// Phones go straight to their store; desktops see both buttons. Before launch (runtime config
+// `launched`), everyone gets "coming soon" and nobody is redirected.
 const { t } = useI18n()
 const localePath = useLocalePath()
+const route = useRoute()
+const config = useRuntimeConfig().public
+const launched = config.launched
 
 // No " · Advent Hope" suffix, the title already has it. noindex is set in routeRules.
 useHead({ titleTemplate: '%s' })
 useSeoMeta({
-  title: () => t('meta.downloadTitle'),
+  title: () => (launched ? t('meta.downloadTitle') : t('download.soonTitle')),
   description: () => t('meta.description'),
 })
-defineOgImage('Dawn', { title: t('meta.downloadTitle'), description: t('download.openingBody') })
+defineOgImage('Dawn', {
+  title: launched ? t('meta.downloadTitle') : t('download.soonTitle'),
+  description: launched ? t('download.openingBody') : t('download.soonBody'),
+})
 
-const route = useRoute()
-const config = useRuntimeConfig().public
-
-// Inline redirect, server-rendered only (see storeRedirectScript). Its CSP hash is added at build.
+// Inline script, server-rendered only (see storeRedirectScript): reads ?c= and, after launch, redirects
+// phones. Its CSP hash is added at build.
 if (import.meta.server) {
   useHead({
     script: [{
-      innerHTML: storeRedirectScript({ appStore: config.appStoreUrl, playStore: config.playStoreUrl }),
+      innerHTML: storeRedirectScript({ appStore: config.appStoreUrl, playStore: config.playStoreUrl }, { redirect: launched }),
       tagPriority: 'critical',
     }],
   })
@@ -34,7 +39,7 @@ const links = useStoreLinks(code)
 const phone = computed(() => platform.value === 'ios' || platform.value === 'android')
 
 onMounted(() => {
-  // Full page load: the inline script already ran (and redirected phones)
+  // Full page load: the inline script already ran (and, after launch, redirected phones)
   const found = window.adventHopeDownload
   delete window.adventHopeDownload
   if (found) {
@@ -44,6 +49,7 @@ onMounted(() => {
   }
   // Client-side navigation: no inline script, do it here
   code.value = campaignCode(route.query.c)
+  if (!launched) return
   platform.value = detectPlatform({
     userAgent: navigator.userAgent,
     platform: navigator.platform,
@@ -61,7 +67,13 @@ onMounted(() => {
       <SiteNav minimal />
       <main class="download__content container">
         <img src="/brand/dove-navy.png" alt="" width="58" height="80" class="download__dove">
-        <template v-if="phone">
+        <template v-if="!launched">
+          <h1 class="download__title">{{ t('download.soonTitle') }}</h1>
+          <p class="download__body">{{ t('download.soonBody') }}</p>
+          <p v-if="code" class="download__hint">{{ t('download.soonCard') }}</p>
+          <StoreButtons />
+        </template>
+        <template v-else-if="phone">
           <h1 class="download__title">{{ platform === 'ios' ? t('download.openingIos') : t('download.openingAndroid') }}</h1>
           <p class="download__body">{{ t('download.openingBody') }}</p>
           <p class="download__hint">{{ t('download.notOpening') }}</p>

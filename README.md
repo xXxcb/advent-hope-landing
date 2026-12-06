@@ -36,7 +36,8 @@ Set these when running `npm run build`. They end up in the pages, so put nothing
 
 | Variable | What it is | Until it is set |
 | --- | --- | --- |
-| `NUXT_PUBLIC_APP_STORE_URL` | The app's App Store page, e.g. `https://apps.apple.com/app/id1234567890` | A placeholder link. The build warns about it. |
+| `NUXT_PUBLIC_LAUNCHED` | `true` once the app is in both stores. Until then the store buttons say "Coming soon", the menu has no "Get the app" link, and `/download` doesn't send phones to the stores. | Not launched |
+| `NUXT_PUBLIC_APP_STORE_URL` | The app's App Store page, e.g. `https://apps.apple.com/app/id1234567890` | A placeholder link. The build stops without it once `NUXT_PUBLIC_LAUNCHED` is `true`. |
 | `NUXT_PUBLIC_PLAY_STORE_URL` | The app's Google Play page | `https://play.google.com/store/apps/details?id=org.adventhope.advent_hope` |
 | `NUXT_PUBLIC_CONTACT_EMAIL` | The address the privacy, terms and delete-account pages give | `hello@getadventhope.app` |
 | `NUXT_PUBLIC_SITE_URL` | Where the site is: the canonical links, `sitemap.xml`, `robots.txt` and share images use it | `https://getadventhope.app` |

@@ -27,7 +27,12 @@
     "playSmall": "Disponible sur",
     "play": "Google Play",
     "iphone": "Télécharger pour iPhone",
-    "android": "Télécharger pour Android"
+    "android": "Télécharger pour Android",
+    "soonLabel": "Advent Hope arrive bientôt",
+    "appStoreSoon": "Bientôt dans l’",
+    "playSoon": "Bientôt sur",
+    "iphoneSoon": "Bientôt pour iPhone",
+    "androidSoon": "Bientôt pour Android"
   },
   "phone": {
     "label": "L’écran Aujourd’hui de l’application : un lever de soleil, le verset du jour et la méditation du jour",
@@ -67,7 +72,9 @@
   },
   "cta": {
     "title": "Commencez par la méditation du jour.",
-    "body": "Quelqu’un d’une Église adventiste de votre région vous a rendu visite ? Scannez la carte qu’on vous a laissée, ou téléchargez l’application ici."
+    "body": "Quelqu’un d’une Église adventiste de votre région vous a rendu visite ? Scannez la carte qu’on vous a laissée, ou téléchargez l’application ici.",
+    "soonTitle": "Bientôt sur votre téléphone.",
+    "soonBody": "Advent Hope sera bientôt dans l’App Store et sur Google Play."
   },
   "footer": {
     "copyright": "© {year} Advent Hope, un ministère de rayonnement de l’Église adventiste de North Bay",
@@ -84,7 +91,10 @@
     "notOpening": "Rien ne s’est passé ?",
     "desktopTitle": "Advent Hope est une application pour votre téléphone.",
     "desktopBody": "Ouvrez cette page sur votre iPhone ou votre téléphone Android, ou cherchez « Advent Hope » dans la boutique d’applications de votre téléphone.",
-    "learnMore": "En savoir plus sur Advent Hope"
+    "learnMore": "En savoir plus sur Advent Hope",
+    "soonTitle": "Advent Hope arrive bientôt.",
+    "soonBody": "Nous mettons la dernière main à l’application. Elle sera bientôt dans l’App Store et sur Google Play.",
+    "soonCard": "Gardez votre carte et scannez-la de nouveau un peu plus tard."
   },
   "legal": {
     "updated": "Dernière mise à jour : {date}",
