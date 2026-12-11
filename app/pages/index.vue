@@ -19,6 +19,7 @@ const { launched } = useRuntimeConfig().public
 
 const features = computed(() => [
   { icon: 'book', title: t('inside.devotionTitle'), body: t('inside.devotionBody') },
+  { icon: 'car', title: t('inside.carTitle'), body: t('inside.carBody') },
   { icon: 'candle', title: t('inside.prayerTitle'), body: t('inside.prayerBody') },
   { icon: 'heart', title: t('inside.talkTitle'), body: t('inside.talkBody') },
   { icon: 'church', title: t('inside.churchTitle'), body: t('inside.churchBody') },

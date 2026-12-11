@@ -53,7 +53,7 @@ const localePath = useLocalePath()
   <p>
     Prayers are recorded by real people on our team. Before one is sent, background noise is removed
     from the recording and its words are written out. ElevenLabs, a voice service, does both for us.
-    The recording is deleted 90 days after it’s sent, unless you save it in the app. The words of the
+    The recording is deleted 30 days after it’s sent, unless you save it in the app. The words of the
     prayer stay with your request.
   </p>
 
@@ -87,6 +87,29 @@ const localePath = useLocalePath()
     your notes.
   </p>
 
+  <h2>Usage statistics</h2>
+  <p>
+    To see which parts of the app help people, the app counts which screens are opened, and when someone
+    finishes setting up the app, opens or plays a devotion, or sends a prayer request. These counts go
+    to Google Analytics for Firebase with your phone’s model and system version, the app’s version, your
+    language and your rough area (worked out from your internet connection), under a random number
+    Firebase gives the app on your phone. They never include your name, what you write, your requests,
+    your notes or your exact location. No advertising ID is used, and nothing is used for ads. They
+    aren’t linked to your account, so deleting your account doesn’t remove them; Google keeps the
+    detailed records for 2 months.
+  </p>
+  <p>
+    The app also tells our own server, not Google, when a devotion is opened, read to the end, played or
+    heard to the end, once for each devotion on your phone. Nothing about you or your phone goes with it,
+    and you don’t need an account. We only keep how many times each devotion was read and heard each day,
+    and our team sees those totals.
+  </p>
+  <p>
+    You can turn them off in the app: go to <strong>You</strong>, then <strong>Settings</strong>, then
+    <strong>Share usage statistics</strong>. Phones set to a country of the European Union or the
+    European Economic Area always show this switch; elsewhere, our ministry may leave it out of the app.
+  </p>
+
   <h2>This website</h2>
   <p>
     This website has no analytics and no ads. It keeps one cookie, to remember your language. When you
@@ -106,7 +129,7 @@ const localePath = useLocalePath()
     <li>Cloudflare stores recordings.</li>
     <li>Vercel hosts this website and our team’s admin site.</li>
     <li>An email service sends sign-in codes, support messages and the messages to churches.</li>
-    <li>Google Firebase delivers notifications and crash reports.</li>
+    <li>Google Firebase delivers notifications, crash reports and usage statistics.</li>
     <li>ElevenLabs cleans up and writes out recorded prayers.</li>
     <li>Apple and Google sign you in, if you choose to sign in with them.</li>
   </ul>
@@ -115,7 +138,8 @@ const localePath = useLocalePath()
   <h2>How long we keep it</h2>
   <p>
     We keep your information until you delete your account. Recordings are the exception: they’re deleted
-    90 days after they’re sent, unless you save them.
+    30 days after they’re sent, unless you save them. Usage statistics aren’t kept with your account (see
+    above).
   </p>
 
   <h2>Deleting your information</h2>
@@ -130,7 +154,8 @@ const localePath = useLocalePath()
   <h2>Your choices</h2>
   <p>
     You can ask us what we keep about you, and ask us to correct it or delete it, by writing to
-    <LegalContact />. You can turn off location and notifications at any time in your phone’s settings.
+    <LegalContact />. You can turn off location and notifications at any time in your phone’s settings,
+    and usage statistics in the app’s Settings.
   </p>
 
   <h2>Changes</h2>

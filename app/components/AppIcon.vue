@@ -41,6 +41,11 @@ const solid = computed(() => props.name === 'apple' || props.name === 'play')
       <circle cx="12" cy="8" r="4" />
       <path d="M4.5 21c.8-4 3.8-6 7.5-6s6.7 2 7.5 6" />
     </template>
+    <template v-else-if="name === 'car'">
+      <path d="M5 11l1.5-4a2 2 0 0 1 1.9-1.3h7.2a2 2 0 0 1 1.9 1.3L19 11" />
+      <rect x="3" y="11" width="18" height="6" rx="1.5" />
+      <path d="M6 17v2M18 17v2M6.5 14h1.5M16 14h1.5" />
+    </template>
     <path v-else-if="name === 'heart'" d="M12 20s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7.5 3c0 5.4-7.5 10-7.5 10z" />
     <path v-else-if="name === 'church'" d="M12 3v4M10 5h4M5 21V11l7-4 7 4v10M10 21v-5h4v5" />
     <template v-else-if="name === 'google-play'">

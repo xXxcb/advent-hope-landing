@@ -58,7 +58,7 @@ const localePath = useLocalePath()
   <p>
     Les prières sont enregistrées par de vraies personnes de notre équipe. Avant l’envoi, le bruit de fond
     est retiré de l’enregistrement et ses mots sont transcrits. ElevenLabs, un service vocal, fait les
-    deux pour nous. L’enregistrement est supprimé 90 jours après son envoi, sauf si vous le gardez dans
+    deux pour nous. L’enregistrement est supprimé 30 jours après son envoi, sauf si vous le gardez dans
     l’application. Les mots de la prière restent avec votre demande.
   </p>
 
@@ -96,6 +96,32 @@ const localePath = useLocalePath()
     de son système. Il ne contient ni votre nom, ni vos demandes, ni vos notes.
   </p>
 
+  <h2>Statistiques d’utilisation</h2>
+  <p>
+    Pour savoir quelles parties de l’application aident les gens, l’application compte les écrans
+    ouverts, et quand quelqu’un finit de configurer l’application, ouvre ou écoute une méditation, ou
+    envoie une demande de prière. Ces chiffres vont à Google Analytics pour Firebase avec le modèle de
+    votre téléphone et la version de son système, la version de l’application, votre langue et votre
+    région approximative (déduite de votre connexion Internet), sous un numéro au hasard que Firebase
+    donne à l’application sur votre téléphone. Ils ne contiennent jamais votre nom, ce que vous écrivez,
+    vos demandes, vos notes ni votre position exacte. Aucun identifiant publicitaire n’est utilisé, et
+    rien ne sert à de la publicité. Ils ne sont pas liés à votre compte : supprimer votre compte ne les
+    efface pas, et Google garde le détail 2 mois.
+  </p>
+  <p>
+    L’application indique aussi à notre propre serveur, et non à Google, quand une méditation est ouverte,
+    lue jusqu’au bout, écoutée ou entendue jusqu’au bout, une seule fois pour chaque méditation sur votre
+    téléphone. Rien sur vous ni sur votre téléphone n’est envoyé avec, et aucun compte n’est nécessaire.
+    Nous gardons seulement combien de fois chaque méditation a été lue et écoutée chaque jour, et notre
+    équipe voit ces totaux.
+  </p>
+  <p>
+    Vous pouvez les désactiver dans l’application : allez dans <strong>Moi</strong>, puis
+    <strong>Paramètres</strong>, puis <strong>Partager les statistiques d’utilisation</strong>. Les
+    téléphones réglés sur un pays de l’Union européenne ou de l’Espace économique européen affichent
+    toujours ce bouton ; ailleurs, notre ministère peut choisir de ne pas l’afficher.
+  </p>
+
   <h2>Ce site</h2>
   <p>
     Ce site n’utilise ni outil d’analyse ni publicité. Il garde un seul témoin (cookie), pour se souvenir
@@ -120,7 +146,7 @@ const localePath = useLocalePath()
     <li>Cloudflare stocke les enregistrements.</li>
     <li>Vercel héberge ce site et le site d’administration de notre équipe.</li>
     <li>Un service de courriel envoie les codes de connexion, les messages d’assistance et les messages aux Églises.</li>
-    <li>Google Firebase envoie les notifications et reçoit les rapports de plantage.</li>
+    <li>Google Firebase envoie les notifications et reçoit les rapports de plantage et les statistiques d’utilisation.</li>
     <li>ElevenLabs nettoie et transcrit les prières enregistrées.</li>
     <li>Apple et Google vous connectent, si vous choisissez de vous connecter avec eux.</li>
   </ul>
@@ -132,7 +158,8 @@ const localePath = useLocalePath()
   <h2>Combien de temps nous les gardons</h2>
   <p>
     Nous gardons vos renseignements jusqu’à ce que vous supprimiez votre compte. Seule exception : les
-    enregistrements sont supprimés 90 jours après leur envoi, sauf si vous les gardez.
+    enregistrements sont supprimés 30 jours après leur envoi, sauf si vous les gardez. Les statistiques
+    d’utilisation ne sont pas gardées avec votre compte (voir plus haut).
   </p>
 
   <h2>Supprimer vos renseignements</h2>
@@ -149,7 +176,8 @@ const localePath = useLocalePath()
   <p>
     Vous pouvez nous demander ce que nous conservons à votre sujet, et nous demander de le corriger ou de
     le supprimer, en écrivant à <LegalContact />. Vous pouvez désactiver la localisation et les
-    notifications en tout temps dans les réglages de votre téléphone.
+    notifications en tout temps dans les réglages de votre téléphone, et les statistiques d’utilisation
+    dans les Paramètres de l’application.
   </p>
 
   <h2>Changements</h2>
