@@ -62,6 +62,13 @@ The [Nuxt SEO](https://nuxtseo.com) modules write these when the site is built (
 Once the site is online, add `https://getadventhope.app/sitemap.xml` in Google Search Console and
 Bing Webmaster Tools.
 
+## Shared devotions
+
+The app's share button sends a short link on this site, `/d/<code>`. `vercel.json` passes `/d/` on to
+the API, which answers with that devotion's own title and picture for the chat app's preview, and
+sends people on to `/download` (or `/fr/download`). `npm run dev` and `npm run preview` don't read
+`vercel.json`, so try these links against the API. The API has to be live with `/d/` first.
+
 ## The QR cards
 
 1. A card's QR code is the API's short link, `/q/<code>`. The API counts the scan for the admin and

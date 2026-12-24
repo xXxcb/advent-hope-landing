@@ -14,7 +14,7 @@ const localePath = useLocalePath()
     <h2>In short</h2>
     <ul>
       <li>You can read devotions without giving us your name.</li>
-      <li>Only our prayer team reads your requests.</li>
+      <li>Only our prayer team reads your requests, and we treat what you share about your faith and health with extra care.</li>
       <li>We never sell your information or show you ads.</li>
       <li>We share your details with a church only when you ask us to.</li>
       <li>You can delete everything we keep about you, at any time, from the app.</li>
@@ -47,6 +47,15 @@ const localePath = useLocalePath()
     screened before they can see a request. Your phone number and email are only shown to the person who
     answers you and the team’s admins. The team may keep notes about calls and Bible studies, to follow
     up with you.
+  </p>
+
+  <h2>Your faith and your health</h2>
+  <p>
+    A prayer request, or telling us you’d like to give your life to Jesus, says something about your
+    faith, and often about your health or your family too. We treat this as sensitive information. Only
+    our prayer team sees it, we use it only to answer you and follow up with you, and we never share it
+    with a church unless you tick the box that asks us to. By sending a request, you agree to us keeping
+    and using it this way. Share only what you’re comfortable sharing.
   </p>
 
   <h2>Prayers recorded for you</h2>
@@ -121,25 +130,120 @@ const localePath = useLocalePath()
     who build and look after the app, so they can answer you. We don’t keep them in our database.
   </p>
 
-  <h2>Who helps us run Advent Hope</h2>
-  <p>We use a few services to run the app. They handle your information only to provide their service to us.</p>
-  <ul>
-    <li>MongoDB Atlas keeps our database.</li>
-    <li>Railway runs our servers.</li>
-    <li>Cloudflare stores recordings.</li>
-    <li>Vercel hosts this website and our team’s admin site.</li>
-    <li>An email service sends sign-in codes, support messages and the messages to churches.</li>
-    <li>Google Firebase delivers notifications, crash reports and usage statistics.</li>
-    <li>ElevenLabs cleans up and writes out recorded prayers.</li>
-    <li>Apple and Google sign you in, if you choose to sign in with them.</li>
-  </ul>
-  <p>Some of these services are in the United States, so your information may be stored or handled there.</p>
+  <h2>Services we use</h2>
+  <p>
+    The app only talks to our own server, and to Google and Apple for the things described below. We use
+    a few outside services to run it. Each one handles your information only to provide its service to
+    us, never for its own advertising. Here is what each one gets.
+  </p>
+
+  <div class="services">
+    <section class="service">
+      <h3>MongoDB Atlas</h3>
+      <dl>
+        <dt>What for</dt><dd>Keeps our database.</dd>
+        <dt>What it gets</dt><dd>Everything we keep about you on our side: your account, your requests and our team’s notes.</dd>
+        <dt>How long</dt><dd>Until you delete your account.</dd>
+      </dl>
+    </section>
+    <section class="service">
+      <h3>Railway</h3>
+      <dl>
+        <dt>What for</dt><dd>Runs our servers.</dd>
+        <dt>What it gets</dt><dd>What the app sends to our server as it passes through, and our server logs, which include IP addresses.</dd>
+        <dt>How long</dt><dd>Logs are kept as long as Railway’s own policy sets.</dd>
+      </dl>
+    </section>
+    <section class="service">
+      <h3>Cloudflare</h3>
+      <dl>
+        <dt>What for</dt><dd>Stores recordings: prayers recorded for you, and the narration of each devotion.</dd>
+        <dt>What it gets</dt><dd>The recordings, and nothing else about you.</dd>
+        <dt>How long</dt><dd>A prayer’s recording is deleted 30 days after it’s sent, unless you save it in the app.</dd>
+      </dl>
+    </section>
+    <section class="service">
+      <h3>ElevenLabs</h3>
+      <dl>
+        <dt>What for</dt><dd>Removes background noise from prayers our team records for you, writes out their words, and reads devotions aloud.</dd>
+        <dt>What it gets</dt><dd>The recording of a prayer, which may mention your first name and what you asked prayer for. It never gets your phone number, your email or your account. ElevenLabs doesn’t use our recordings to train its AI.</dd>
+        <dt>How long</dt><dd>As long as ElevenLabs’ own policy sets.</dd>
+      </dl>
+    </section>
+    <section class="service">
+      <h3>Resend</h3>
+      <dl>
+        <dt>What for</dt><dd>Sends our emails: sign-in codes, support messages, and the message to a church’s pastor when you ask a church to contact you.</dd>
+        <dt>What it gets</dt><dd>Each email: the address it goes to and what it says.</dd>
+        <dt>How long</dt><dd>As long as Resend’s own policy sets.</dd>
+      </dl>
+    </section>
+    <section class="service">
+      <h3>Google Firebase</h3>
+      <dl>
+        <dt>What for</dt><dd>Delivers notifications, and receives crash reports and usage statistics.</dd>
+        <dt>What it gets</dt><dd>Your phone’s notification address, crash reports and usage statistics, as described above. Never your name, your requests or your notes.</dd>
+        <dt>How long</dt><dd>Crash reports for 90 days, and usage statistics for 2 months.</dd>
+      </dl>
+    </section>
+    <section class="service">
+      <h3>Vercel</h3>
+      <dl>
+        <dt>What for</dt><dd>Hosts this website and our team’s admin site.</dd>
+        <dt>What it gets</dt><dd>Standard logs of visits to this website, which include IP addresses.</dd>
+        <dt>How long</dt><dd>As long as Vercel’s own policy sets.</dd>
+      </dl>
+    </section>
+    <section class="service">
+      <h3>Apple and Google sign-in</h3>
+      <dl>
+        <dt>What for</dt><dd>Sign you in, if you choose to sign in with them.</dd>
+        <dt>What it gets</dt><dd>They learn that you signed in to Advent Hope, and share your name and email address with us.</dd>
+        <dt>How long</dt><dd>As their own policies set.</dd>
+      </dl>
+    </section>
+  </div>
+
+  <p>
+    Bible text comes from API.Bible and bible.helloao.org. Our server asks them for passages, so they
+    never receive anything about you.
+  </p>
+  <p>
+    Some of these services are in the United States, so your information may be stored or handled there.
+    While it is, US courts and government agencies may be able to require these services to hand it over,
+    under US law.
+  </p>
 
   <h2>How long we keep it</h2>
   <p>
     We keep your information until you delete your account. Recordings are the exception: they’re deleted
     30 days after they’re sent, unless you save them. Usage statistics aren’t kept with your account (see
     above).
+  </p>
+  <p>
+    If someone on our team deletes something, such as a request sent by mistake, it stays in a bin our
+    admins can restore it from for 30 days, then it’s deleted for good. When you delete your account
+    yourself, it’s deleted straight away.
+  </p>
+
+  <h2>Keeping it safe</h2>
+  <p>
+    Everything between the app and our servers is encrypted, and our database and recordings are
+    encrypted where they’re stored. Only approved and screened team members can sign in to our admin site,
+    with a password and a code from their phone, and they’re signed out after 30 minutes without
+    activity. Each one sees only what their work needs: your phone number and email are shown only to the
+    person answering you and our admins.
+  </p>
+  <p>
+    No system is perfectly safe. If something ever put your information at risk, we would tell you and
+    the Privacy Commissioner, as the law requires.
+  </p>
+
+  <h2>Children</h2>
+  <p>
+    Advent Hope is for people 14 and older. If you’re younger, please ask a parent or guardian before you
+    send a request or sign in. If you think a child has sent us information without that, write to us and
+    we’ll delete it.
   </p>
 
   <h2>Deleting your information</h2>
@@ -154,8 +258,15 @@ const localePath = useLocalePath()
   <h2>Your choices</h2>
   <p>
     You can ask us what we keep about you, and ask us to correct it or delete it, by writing to
-    <LegalContact />. You can turn off location and notifications at any time in your phone’s settings,
-    and usage statistics in the app’s Settings.
+    <LegalContact />. We’ll answer within 30 days. You can withdraw your consent at any time by deleting
+    your account or writing to us. You can turn off location and notifications at any time in your
+    phone’s settings, and usage statistics in the app’s Settings.
+  </p>
+  <p>
+    If you’re not satisfied with how we handled your information, you can complain to the
+    <a href="https://www.priv.gc.ca" target="_blank" rel="noopener">Office of the Privacy Commissioner of Canada</a>,
+    or, in Quebec, the
+    <a href="https://www.cai.gouv.qc.ca" target="_blank" rel="noopener">Commission d’accès à l’information</a>.
   </p>
 
   <h2>Changes</h2>

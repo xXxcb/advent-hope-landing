@@ -65,6 +65,10 @@ const localePath = useLocalePath()
 
   <h2>Your account</h2>
   <p>
+    Advent Hope is for people 14 and older. If you’re younger, please ask a parent or guardian before you
+    send a request or sign in.
+  </p>
+  <p>
     You can <NuxtLink :to="localePath('/delete-account')">delete your account</NuxtLink> at any time.
   </p>
 

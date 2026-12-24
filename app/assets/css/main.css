@@ -133,9 +133,35 @@ a:hover { color: var(--olive-deep); }
 .prose .summary h2 { margin-top: 0; }
 .prose .summary ul { margin-bottom: 0; }
 
+/* One block per outside service: what for, what it gets, how long */
+.prose .services { margin: 0 0 24px; border-top: 1px solid var(--hairline); }
+
+.prose .service { padding: 18px 0; border-bottom: 1px solid var(--hairline); }
+
+.prose h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--teal);
+}
+
+.prose .service dl {
+  display: grid;
+  grid-template-columns: 8.5em 1fr;
+  gap: 4px 20px;
+  margin: 0;
+}
+
+.prose .service dt { font-weight: 600; color: var(--teal-deep); }
+.prose .service dd { margin: 0; }
+
 @media (max-width: 640px) {
   .prose { font-size: 16px; }
   .prose h2 { margin-top: 40px; font-size: 21px; }
   .prose .lead { font-size: 18px; }
   .prose .summary { padding: 20px; }
+  .prose .service dl { grid-template-columns: 1fr; gap: 0; }
+  .prose .service dd + dt { margin-top: 8px; }
 }

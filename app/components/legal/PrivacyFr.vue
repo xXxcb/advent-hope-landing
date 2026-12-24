@@ -14,7 +14,7 @@ const localePath = useLocalePath()
     <h2>En bref</h2>
     <ul>
       <li>Vous pouvez lire les méditations sans nous donner votre nom.</li>
-      <li>Seule notre équipe de prière lit vos demandes.</li>
+      <li>Seule notre équipe de prière lit vos demandes, et ce que vous confiez sur votre foi et votre santé est traité avec un soin particulier.</li>
       <li>Nous ne vendons jamais vos renseignements et ne vous montrons aucune publicité.</li>
       <li>Nous ne transmettons vos coordonnées à une Église que si vous nous le demandez.</li>
       <li>Vous pouvez supprimer tout ce que nous conservons à votre sujet, en tout temps, depuis l’application.</li>
@@ -52,6 +52,16 @@ const localePath = useLocalePath()
     demande. Votre numéro et votre adresse courriel ne sont montrés qu’à la personne qui vous répond et
     aux administrateurs de l’équipe. L’équipe peut garder des notes sur les appels et les études bibliques,
     pour assurer un suivi.
+  </p>
+
+  <h2>Votre foi et votre santé</h2>
+  <p>
+    Une demande de prière, ou le fait de nous dire que vous aimeriez donner votre vie à Jésus, dit quelque
+    chose de votre foi, et souvent aussi de votre santé ou de votre famille. Nous traitons ces
+    renseignements comme sensibles. Seule notre équipe de prière les voit, nous les utilisons seulement
+    pour vous répondre et assurer un suivi, et nous ne les transmettons jamais à une Église à moins que
+    vous ne cochiez la case qui nous le demande. En envoyant une demande, vous acceptez que nous la
+    conservions et l’utilisions ainsi. Ne confiez que ce que vous êtes à l’aise de confier.
   </p>
 
   <h2>Les prières enregistrées pour vous</h2>
@@ -135,24 +145,89 @@ const localePath = useLocalePath()
     répondre. Nous ne les gardons pas dans notre base de données.
   </p>
 
-  <h2>Les services qui nous aident</h2>
+  <h2>Les services que nous utilisons</h2>
   <p>
-    Nous utilisons quelques services pour faire fonctionner l’application. Ils traitent vos renseignements
-    seulement pour nous fournir leur service.
+    L’application ne communique qu’avec notre propre serveur, ainsi qu’avec Google et Apple pour ce qui
+    est décrit plus bas. Nous utilisons quelques services externes pour la faire fonctionner. Chacun
+    traite vos renseignements seulement pour nous fournir son service, jamais pour sa propre publicité.
+    Voici ce que chacun reçoit.
   </p>
-  <ul>
-    <li>MongoDB Atlas conserve notre base de données.</li>
-    <li>Railway fait fonctionner nos serveurs.</li>
-    <li>Cloudflare stocke les enregistrements.</li>
-    <li>Vercel héberge ce site et le site d’administration de notre équipe.</li>
-    <li>Un service de courriel envoie les codes de connexion, les messages d’assistance et les messages aux Églises.</li>
-    <li>Google Firebase envoie les notifications et reçoit les rapports de plantage et les statistiques d’utilisation.</li>
-    <li>ElevenLabs nettoie et transcrit les prières enregistrées.</li>
-    <li>Apple et Google vous connectent, si vous choisissez de vous connecter avec eux.</li>
-  </ul>
+
+  <div class="services">
+    <section class="service">
+      <h3>MongoDB Atlas</h3>
+      <dl>
+        <dt>À quoi il sert</dt><dd>Il conserve notre base de données.</dd>
+        <dt>Ce qu’il reçoit</dt><dd>Tout ce que nous conservons à votre sujet de notre côté : votre compte, vos demandes et les notes de notre équipe.</dd>
+        <dt>Combien de temps</dt><dd>Jusqu’à ce que vous supprimiez votre compte.</dd>
+      </dl>
+    </section>
+    <section class="service">
+      <h3>Railway</h3>
+      <dl>
+        <dt>À quoi il sert</dt><dd>Il fait fonctionner nos serveurs.</dd>
+        <dt>Ce qu’il reçoit</dt><dd>Ce que l’application envoie à notre serveur, au passage, et les journaux de notre serveur, qui comprennent des adresses IP.</dd>
+        <dt>Combien de temps</dt><dd>Les journaux sont gardés aussi longtemps que le prévoit la politique de Railway.</dd>
+      </dl>
+    </section>
+    <section class="service">
+      <h3>Cloudflare</h3>
+      <dl>
+        <dt>À quoi il sert</dt><dd>Il stocke les enregistrements : les prières enregistrées pour vous et la narration de chaque méditation.</dd>
+        <dt>Ce qu’il reçoit</dt><dd>Les enregistrements, et rien d’autre à votre sujet.</dd>
+        <dt>Combien de temps</dt><dd>L’enregistrement d’une prière est supprimé 30 jours après son envoi, sauf si vous le gardez dans l’application.</dd>
+      </dl>
+    </section>
+    <section class="service">
+      <h3>ElevenLabs</h3>
+      <dl>
+        <dt>À quoi il sert</dt><dd>Il retire le bruit de fond des prières que notre équipe enregistre pour vous, en écrit les mots et lit les méditations à voix haute.</dd>
+        <dt>Ce qu’il reçoit</dt><dd>L’enregistrement d’une prière, qui peut mentionner votre prénom et ce pour quoi vous avez demandé la prière. Il ne reçoit jamais votre numéro de téléphone, votre courriel ni votre compte. ElevenLabs n’utilise pas nos enregistrements pour entraîner son IA.</dd>
+        <dt>Combien de temps</dt><dd>Aussi longtemps que le prévoit la politique d’ElevenLabs.</dd>
+      </dl>
+    </section>
+    <section class="service">
+      <h3>Resend</h3>
+      <dl>
+        <dt>À quoi il sert</dt><dd>Il envoie nos courriels : les codes de connexion, les messages d’assistance et le message au pasteur d’une Église quand vous demandez qu’une Église vous contacte.</dd>
+        <dt>Ce qu’il reçoit</dt><dd>Chaque courriel : l’adresse à laquelle il est envoyé et son contenu.</dd>
+        <dt>Combien de temps</dt><dd>Aussi longtemps que le prévoit la politique de Resend.</dd>
+      </dl>
+    </section>
+    <section class="service">
+      <h3>Google Firebase</h3>
+      <dl>
+        <dt>À quoi il sert</dt><dd>Il envoie les notifications et reçoit les rapports de plantage et les statistiques d’utilisation.</dd>
+        <dt>Ce qu’il reçoit</dt><dd>L’adresse de notification de votre téléphone, les rapports de plantage et les statistiques d’utilisation, comme décrit plus haut. Jamais votre nom, vos demandes ni vos notes.</dd>
+        <dt>Combien de temps</dt><dd>90 jours pour les rapports de plantage, et 2 mois pour les statistiques d’utilisation.</dd>
+      </dl>
+    </section>
+    <section class="service">
+      <h3>Vercel</h3>
+      <dl>
+        <dt>À quoi il sert</dt><dd>Il héberge ce site et le site d’administration de notre équipe.</dd>
+        <dt>Ce qu’il reçoit</dt><dd>Les journaux habituels des visites de ce site, qui comprennent des adresses IP.</dd>
+        <dt>Combien de temps</dt><dd>Aussi longtemps que le prévoit la politique de Vercel.</dd>
+      </dl>
+    </section>
+    <section class="service">
+      <h3>Connexion avec Apple et Google</h3>
+      <dl>
+        <dt>À quoi elle sert</dt><dd>Elle vous connecte, si vous choisissez de vous connecter avec eux.</dd>
+        <dt>Ce qu’ils reçoivent</dt><dd>Ils apprennent que vous vous êtes connecté à Advent Hope, et nous transmettent votre nom et votre adresse courriel.</dd>
+        <dt>Combien de temps</dt><dd>Aussi longtemps que le prévoient leurs propres politiques.</dd>
+      </dl>
+    </section>
+  </div>
+
+  <p>
+    Le texte biblique vient d’API.Bible et de bible.helloao.org. C’est notre serveur qui leur demande les
+    passages : ils ne reçoivent donc jamais rien à votre sujet.
+  </p>
   <p>
     Certains de ces services sont aux États-Unis : vos renseignements peuvent donc y être conservés ou
-    traités.
+    traités. Pendant ce temps, les tribunaux et les organismes gouvernementaux américains peuvent, en
+    vertu des lois américaines, obliger ces services à les leur remettre.
   </p>
 
   <h2>Combien de temps nous les gardons</h2>
@@ -160,6 +235,33 @@ const localePath = useLocalePath()
     Nous gardons vos renseignements jusqu’à ce que vous supprimiez votre compte. Seule exception : les
     enregistrements sont supprimés 30 jours après leur envoi, sauf si vous les gardez. Les statistiques
     d’utilisation ne sont pas gardées avec votre compte (voir plus haut).
+  </p>
+  <p>
+    Si un membre de notre équipe supprime quelque chose, par exemple une demande envoyée par erreur, cela
+    reste 30 jours dans une corbeille d’où nos administrateurs peuvent le restaurer, puis c’est supprimé
+    définitivement. Quand vous supprimez vous-même votre compte, il est supprimé tout de suite.
+  </p>
+
+  <h2>La sécurité de vos renseignements</h2>
+  <p>
+    Tout ce qui circule entre l’application et nos serveurs est chiffré, et notre base de données et les
+    enregistrements sont chiffrés là où ils sont stockés. Seuls les membres de l’équipe approuvés et
+    vérifiés peuvent se connecter à notre site d’administration, avec un mot de passe et un code reçu sur
+    leur téléphone, et ils sont déconnectés après 30 minutes d’inactivité. Chacun ne voit que ce dont son
+    travail a besoin : votre numéro de téléphone et votre courriel ne sont montrés qu’à la personne qui
+    vous répond et à nos administrateurs.
+  </p>
+  <p>
+    Aucun système n’est parfaitement sûr. Si un incident mettait un jour vos renseignements en danger,
+    nous vous en informerions, ainsi que le commissaire à la protection de la vie privée, comme la loi
+    l’exige.
+  </p>
+
+  <h2>Les enfants</h2>
+  <p>
+    Advent Hope s’adresse aux personnes de 14 ans et plus. Si vous êtes plus jeune, demandez à un parent
+    ou à un tuteur avant d’envoyer une demande ou de vous connecter. Si vous pensez qu’un enfant nous a
+    transmis des renseignements sans cette permission, écrivez-nous et nous les supprimerons.
   </p>
 
   <h2>Supprimer vos renseignements</h2>
@@ -175,9 +277,17 @@ const localePath = useLocalePath()
   <h2>Vos choix</h2>
   <p>
     Vous pouvez nous demander ce que nous conservons à votre sujet, et nous demander de le corriger ou de
-    le supprimer, en écrivant à <LegalContact />. Vous pouvez désactiver la localisation et les
-    notifications en tout temps dans les réglages de votre téléphone, et les statistiques d’utilisation
-    dans les Paramètres de l’application.
+    le supprimer, en écrivant à <LegalContact />. Nous vous répondrons dans les 30 jours. Vous pouvez
+    retirer votre consentement en tout temps en supprimant votre compte ou en nous écrivant. Vous pouvez
+    désactiver la localisation et les notifications en tout temps dans les réglages de votre téléphone,
+    et les statistiques d’utilisation dans les Paramètres de l’application.
+  </p>
+  <p>
+    Si vous n’êtes pas satisfait de la façon dont nous avons traité vos renseignements, vous pouvez porter
+    plainte auprès du
+    <a href="https://www.priv.gc.ca/fr" target="_blank" rel="noopener">Commissariat à la protection de la vie privée du Canada</a>
+    ou, au Québec, de la
+    <a href="https://www.cai.gouv.qc.ca" target="_blank" rel="noopener">Commission d’accès à l’information</a>.
   </p>
 
   <h2>Changements</h2>

@@ -1,5 +1,8 @@
 {
   "cleanUrls": true,
+  "rewrites": [
+    { "source": "/d/:path*", "destination": "https://api.getadventhope.app/d/:path*" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
