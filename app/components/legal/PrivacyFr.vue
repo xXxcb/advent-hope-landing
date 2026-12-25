@@ -14,7 +14,7 @@ const localePath = useLocalePath()
     <h2>En bref</h2>
     <ul>
       <li>Vous pouvez lire les méditations sans nous donner votre nom.</li>
-      <li>Seule notre équipe de prière lit vos demandes, et ce que vous confiez sur votre foi et votre santé est traité avec un soin particulier.</li>
+      <li>Seule notre équipe peut voir vos demandes, et ce que vous confiez sur votre foi et votre santé est traité avec un soin particulier.</li>
       <li>Nous ne vendons jamais vos renseignements et ne vous montrons aucune publicité.</li>
       <li>Nous ne transmettons vos coordonnées à une Église que si vous nous le demandez.</li>
       <li>Vous pouvez supprimer tout ce que nous conservons à votre sujet, en tout temps, depuis l’application.</li>
@@ -53,15 +53,36 @@ const localePath = useLocalePath()
     aux administrateurs de l’équipe. L’équipe peut garder des notes sur les appels et les études bibliques,
     pour assurer un suivi.
   </p>
+  <p>
+    Notre serveur vérifie si les demandes, et ce que vous écrivez dans une étude biblique, contiennent des
+    mots pouvant indiquer que quelqu’un est en danger. Si c’est le cas, nos administrateurs sont avertis
+    pour y regarder tout de suite, et l’application vous montre des numéros à appeler.
+  </p>
+
+  <h2>Vos études bibliques</h2>
+  <p>
+    Quand vous suivez un cours biblique, nous gardons vos réponses, votre progression, les messages entre
+    vous et votre mentor, et les appels ou les visites que vous prévoyez ensemble. Votre mentor et les
+    administrateurs de notre équipe les voient. Tant que vous n’avez pas de mentor, les membres de
+    l’équipe qui pourraient le devenir peuvent aussi les voir.
+  </p>
+  <p>
+    Votre mentor est une vraie personne de notre équipe, et peut vous répondre de vive voix. Une réponse
+    vocale est traitée comme une prière enregistrée pour vous : ElevenLabs retire le bruit de fond et en
+    écrit les mots, et l’enregistrement est supprimé 30 jours après son envoi. Ses mots restent dans votre
+    conversation. Si vous vous rencontrez sur Zoom, c’est la politique de confidentialité de Zoom qui
+    s’applique à l’appel.
+  </p>
 
   <h2>Votre foi et votre santé</h2>
   <p>
-    Une demande de prière, ou le fait de nous dire que vous aimeriez donner votre vie à Jésus, dit quelque
-    chose de votre foi, et souvent aussi de votre santé ou de votre famille. Nous traitons ces
-    renseignements comme sensibles. Seule notre équipe de prière les voit, nous les utilisons seulement
-    pour vous répondre et assurer un suivi, et nous ne les transmettons jamais à une Église à moins que
-    vous ne cochiez la case qui nous le demande. En envoyant une demande, vous acceptez que nous la
-    conservions et l’utilisions ainsi. Ne confiez que ce que vous êtes à l’aise de confier.
+    Une demande de prière, une réponse dans une étude biblique, ou le fait de nous dire que vous aimeriez
+    donner votre vie à Jésus ou vous faire baptiser, dit quelque chose de votre foi, et souvent aussi de
+    votre santé ou de votre famille. Nous traitons ces renseignements comme sensibles. Seule notre équipe
+    les voit, nous les utilisons seulement pour vous répondre et assurer un suivi, et nous ne les
+    transmettons jamais à une Église sans votre accord. En envoyant une demande ou en suivant une étude
+    biblique, vous acceptez que nous les conservions et les utilisions ainsi. Ne confiez que ce que vous
+    êtes à l’aise de confier.
   </p>
 
   <h2>Les prières enregistrées pour vous</h2>
@@ -74,13 +95,14 @@ const localePath = useLocalePath()
 
   <h2>Si vous demandez qu’une Église vous contacte</h2>
   <p>
-    Si vous nous dites que vous souhaitez donner votre vie à Jésus et demandez qu’une Église adventiste de
-    votre région vous contacte, nous transmettons votre nom, votre numéro de téléphone, votre adresse
-    courriel et votre message au pasteur de l’Église la plus proche de chez vous. Nous le faisons seulement
-    si vous cochez la case prévue à cet effet, et un administrateur de notre équipe vérifie la demande
-    d’abord. Vous pouvez la retirer dans l’application tant qu’elle n’a pas été envoyée. Une fois que le
-    pasteur l’a reçue, nous ne pouvons pas la reprendre, mais la suppression de votre compte supprime
-    notre copie.
+    Si vous nous dites que vous souhaitez donner votre vie à Jésus ou vous faire baptiser, et demandez
+    qu’une Église adventiste de votre région vous contacte, nous transmettons votre nom, votre numéro de
+    téléphone, votre adresse courriel et votre message au pasteur d’une Église près de chez vous. Nous le
+    faisons seulement si vous cochez la case prévue à cet effet, ou si vous dites oui quand votre mentor
+    vous le demande, et un administrateur de notre équipe vérifie la demande d’abord. Si vous préférez que
+    non, seule notre équipe le sait. Vous pouvez changer d’avis tant que la demande n’a pas été envoyée,
+    en écrivant à <LegalContact />. Une fois que le pasteur l’a reçue, nous ne pouvons pas la reprendre,
+    mais la suppression de votre compte supprime notre copie.
   </p>
 
   <h2>Votre position</h2>
@@ -95,8 +117,21 @@ const localePath = useLocalePath()
   <h2>Notifications</h2>
   <p>
     Pour envoyer les notifications que vous activez, nous conservons l’adresse de notification de votre
-    téléphone. Les notifications passent par Firebase Cloud Messaging de Google, et par Apple sur un
-    iPhone.
+    téléphone et son fuseau horaire, pour qu’elles arrivent à un bon moment de la journée là où vous
+    êtes. Les notifications passent par Firebase Cloud Messaging de Google, et par Apple sur un iPhone.
+  </p>
+  <p>
+    L’encouragement du jour est un verset ou quelques mots tirés d’une méditation passée, une fois par
+    jour au plus. Son titre peut vous saluer par votre prénom, si vous nous avez donné votre nom :
+    « On pense à vous, Maria ». Votre prénom passe alors par Google, et par Apple sur un iPhone, avant
+    d’arriver sur votre téléphone. Si nous ne connaissons pas votre nom, il dit « cher ami ». Aucune
+    notification ne contient ce que vous avez écrit dans une demande ou une note.
+  </p>
+  <p>
+    Vous ne recevez l’encouragement du jour que si vous autorisez les notifications quand l’application
+    le propose, ou si vous l’activez vous-même. Vous pouvez activer ou désactiver chaque type de
+    notification en tout temps dans l’application : allez dans <strong>Moi</strong>, puis
+    <strong>Paramètres</strong>, puis <strong>Notifications</strong>.
   </p>
 
   <h2>Si l’application plante</h2>
@@ -145,6 +180,14 @@ const localePath = useLocalePath()
     répondre. Nous ne les gardons pas dans notre base de données.
   </p>
 
+  <h2>Qui s’occupe de l’application</h2>
+  <p>
+    Advent Hope est un ministère de l’Église adventiste de North Bay. Xandr Studios a créé l’application,
+    en est propriétaire et s’en occupe pour nous. Son compte de propriétaire dans notre équipe donne accès
+    à tout ce qui est décrit sur cette page, y compris vos demandes et vos études bibliques. Xandr Studios
+    s’en sert seulement pour faire fonctionner Advent Hope et corriger les problèmes.
+  </p>
+
   <h2>Les services que nous utilisons</h2>
   <p>
     L’application ne communique qu’avec notre propre serveur, ainsi qu’avec Google et Apple pour ce qui
@@ -158,7 +201,7 @@ const localePath = useLocalePath()
       <h3>MongoDB Atlas</h3>
       <dl>
         <dt>À quoi il sert</dt><dd>Il conserve notre base de données.</dd>
-        <dt>Ce qu’il reçoit</dt><dd>Tout ce que nous conservons à votre sujet de notre côté : votre compte, vos demandes et les notes de notre équipe.</dd>
+        <dt>Ce qu’il reçoit</dt><dd>Tout ce que nous conservons à votre sujet de notre côté : votre compte, vos demandes, vos études bibliques et les notes de notre équipe.</dd>
         <dt>Combien de temps</dt><dd>Jusqu’à ce que vous supprimiez votre compte.</dd>
       </dl>
     </section>
@@ -173,16 +216,16 @@ const localePath = useLocalePath()
     <section class="service">
       <h3>Cloudflare</h3>
       <dl>
-        <dt>À quoi il sert</dt><dd>Il stocke les enregistrements : les prières enregistrées pour vous et la narration de chaque méditation.</dd>
+        <dt>À quoi il sert</dt><dd>Il stocke les enregistrements : les prières et les réponses vocales enregistrées pour vous, et la narration de chaque méditation.</dd>
         <dt>Ce qu’il reçoit</dt><dd>Les enregistrements, et rien d’autre à votre sujet.</dd>
-        <dt>Combien de temps</dt><dd>L’enregistrement d’une prière est supprimé 30 jours après son envoi, sauf si vous le gardez dans l’application.</dd>
+        <dt>Combien de temps</dt><dd>Les prières et les réponses vocales sont supprimées 30 jours après leur envoi, sauf les prières que vous gardez dans l’application.</dd>
       </dl>
     </section>
     <section class="service">
       <h3>ElevenLabs</h3>
       <dl>
-        <dt>À quoi il sert</dt><dd>Il retire le bruit de fond des prières que notre équipe enregistre pour vous, en écrit les mots et lit les méditations à voix haute.</dd>
-        <dt>Ce qu’il reçoit</dt><dd>L’enregistrement d’une prière, qui peut mentionner votre prénom et ce pour quoi vous avez demandé la prière. Il ne reçoit jamais votre numéro de téléphone, votre courriel ni votre compte. ElevenLabs n’utilise pas nos enregistrements pour entraîner son IA.</dd>
+        <dt>À quoi il sert</dt><dd>Il retire le bruit de fond des prières et des réponses vocales que notre équipe enregistre pour vous, en écrit les mots et lit les méditations à voix haute.</dd>
+        <dt>Ce qu’il reçoit</dt><dd>L’enregistrement d’une prière ou d’une réponse vocale, qui peut mentionner votre prénom et ce que vous nous avez écrit. Il ne reçoit jamais votre numéro de téléphone, votre courriel ni votre compte. ElevenLabs n’utilise pas nos enregistrements pour entraîner son IA.</dd>
         <dt>Combien de temps</dt><dd>Aussi longtemps que le prévoit la politique d’ElevenLabs.</dd>
       </dl>
     </section>
@@ -198,7 +241,7 @@ const localePath = useLocalePath()
       <h3>Google Firebase</h3>
       <dl>
         <dt>À quoi il sert</dt><dd>Il envoie les notifications et reçoit les rapports de plantage et les statistiques d’utilisation.</dd>
-        <dt>Ce qu’il reçoit</dt><dd>L’adresse de notification de votre téléphone, les rapports de plantage et les statistiques d’utilisation, comme décrit plus haut. Jamais votre nom, vos demandes ni vos notes.</dd>
+        <dt>Ce qu’il reçoit</dt><dd>L’adresse de notification de votre téléphone, les notifications que nous vous envoyons, les rapports de plantage et les statistiques d’utilisation, comme décrit plus haut. Le titre d’un encouragement du jour peut contenir votre prénom. Firebase ne reçoit jamais le reste de votre nom, ce que vous avez écrit dans une demande, ni vos notes.</dd>
         <dt>Combien de temps</dt><dd>90 jours pour les rapports de plantage, et 2 mois pour les statistiques d’utilisation.</dd>
       </dl>
     </section>
@@ -267,8 +310,8 @@ const localePath = useLocalePath()
   <h2>Supprimer vos renseignements</h2>
   <p>
     Dans l’application, allez dans <strong>Moi</strong>, puis <strong>Paramètres</strong>, puis
-    <strong>Supprimer mon compte</strong>. Cela supprime votre compte, vos demandes, les prières
-    enregistrées pour vous, toute demande de contact d’une Église, ainsi que les surlignages et les notes
+    <strong>Supprimer mon compte</strong>. Cela supprime votre compte, vos demandes, vos études
+    bibliques, les prières enregistrées pour vous, toute demande de contact d’une Église, ainsi que les surlignages et les notes
     gardés avec votre compte. C’est définitif. Ce qui est enregistré sur votre téléphone reste jusqu’à ce
     que vous supprimiez l’application. Vous pouvez aussi
     <NuxtLink :to="localePath('/delete-account')">nous demander de supprimer votre compte</NuxtLink>.

@@ -14,7 +14,7 @@ const localePath = useLocalePath()
     <h2>In short</h2>
     <ul>
       <li>You can read devotions without giving us your name.</li>
-      <li>Only our prayer team reads your requests, and we treat what you share about your faith and health with extra care.</li>
+      <li>Only our team can see your requests, and we treat what you share about your faith and health with extra care.</li>
       <li>We never sell your information or show you ads.</li>
       <li>We share your details with a church only when you ask us to.</li>
       <li>You can delete everything we keep about you, at any time, from the app.</li>
@@ -48,14 +48,33 @@ const localePath = useLocalePath()
     answers you and the team’s admins. The team may keep notes about calls and Bible studies, to follow
     up with you.
   </p>
+  <p>
+    Our server checks requests, and what you write in a Bible study, for words that may mean someone is
+    in danger. If it finds any, our admins are told to look right away, and the app shows you numbers to
+    call.
+  </p>
+
+  <h2>Your Bible studies</h2>
+  <p>
+    When you take a Bible study course, we keep your answers, how far you’ve come, the messages between
+    you and your mentor, and the calls or visits you plan together. Your mentor and our team’s admins see
+    them. Until you have a mentor, the team members who could become yours can see them too.
+  </p>
+  <p>
+    Your mentor is a real person on our team, and can answer you by voice. A voice reply is handled like
+    a prayer recorded for you: ElevenLabs removes the background noise and writes out its words, and the
+    recording is deleted 30 days after it’s sent. Its words stay in your conversation. If you meet on
+    Zoom, Zoom’s own privacy policy covers the call.
+  </p>
 
   <h2>Your faith and your health</h2>
   <p>
-    A prayer request, or telling us you’d like to give your life to Jesus, says something about your
-    faith, and often about your health or your family too. We treat this as sensitive information. Only
-    our prayer team sees it, we use it only to answer you and follow up with you, and we never share it
-    with a church unless you tick the box that asks us to. By sending a request, you agree to us keeping
-    and using it this way. Share only what you’re comfortable sharing.
+    A prayer request, an answer in a Bible study, or telling us you’d like to give your life to Jesus or
+    be baptized says something about your faith, and often about your health or your family too. We treat
+    this as sensitive information. Only our team sees it, we use it only to answer you and follow up with
+    you, and we never share it with a church unless you tell us we may. By sending a request or taking a
+    Bible study, you agree to us keeping and using it this way. Share only what you’re comfortable
+    sharing.
   </p>
 
   <h2>Prayers recorded for you</h2>
@@ -68,11 +87,12 @@ const localePath = useLocalePath()
 
   <h2>If you ask a church to contact you</h2>
   <p>
-    If you tell us you’d like to give your life to Jesus and ask for a local Adventist church to contact
-    you, we share your name, phone number, email and message with the pastor of the church closest to
-    you. We only do this when you tick the box that says so, and an admin on our team reviews it first.
-    You can withdraw in the app until it has been sent. Once a pastor has it, we can’t take it back, but
-    deleting your account deletes our copy.
+    If you tell us you’d like to give your life to Jesus or be baptized, and ask for a local Adventist
+    church to contact you, we share your name, phone number, email and message with the pastor of a
+    church near you. We only do this when you tick the box that says so, or say yes when your mentor asks
+    you, and an admin on our team reviews it first. If you’d rather not, only our team knows. You can
+    change your mind until it has been sent, by writing to <LegalContact />. Once a pastor has it, we
+    can’t take it back, but deleting your account deletes our copy.
   </p>
 
   <h2>Your location</h2>
@@ -85,8 +105,21 @@ const localePath = useLocalePath()
 
   <h2>Notifications</h2>
   <p>
-    To send the notifications you turn on, we keep your phone’s notification address. Notifications are
-    delivered through Google’s Firebase Cloud Messaging, and through Apple on an iPhone.
+    To send the notifications you turn on, we keep your phone’s notification address and its time zone,
+    so they come at a good time of day where you are. Notifications are delivered through Google’s
+    Firebase Cloud Messaging, and through Apple on an iPhone.
+  </p>
+  <p>
+    Daily encouragement is a verse or a few words from a past devotion, once a day at most. Its title can
+    greet you by your first name, if you’ve given us your name: “Checking in, Maria”. That means your
+    first name passes through Google, and through Apple on an iPhone, on its way to your phone. If we
+    don’t know your name, it says “friend”. No notification includes what you wrote in a request or a
+    note.
+  </p>
+  <p>
+    You only get daily encouragement if you allow notifications when the app offers it, or turn it on
+    yourself. You can turn each kind of notification on or off at any time in the app: go to
+    <strong>You</strong>, then <strong>Settings</strong>, then <strong>Notifications</strong>.
   </p>
 
   <h2>If the app crashes</h2>
@@ -130,6 +163,14 @@ const localePath = useLocalePath()
     who build and look after the app, so they can answer you. We don’t keep them in our database.
   </p>
 
+  <h2>Who looks after the app</h2>
+  <p>
+    Advent Hope is a ministry of North Bay Adventist Church. Xandr Studios built the app, owns it and
+    looks after it for us. It has an owner account on our team, which can open everything described on
+    this page, including your requests and Bible studies. It uses it only to run Advent Hope and to fix
+    problems.
+  </p>
+
   <h2>Services we use</h2>
   <p>
     The app only talks to our own server, and to Google and Apple for the things described below. We use
@@ -142,7 +183,7 @@ const localePath = useLocalePath()
       <h3>MongoDB Atlas</h3>
       <dl>
         <dt>What for</dt><dd>Keeps our database.</dd>
-        <dt>What it gets</dt><dd>Everything we keep about you on our side: your account, your requests and our team’s notes.</dd>
+        <dt>What it gets</dt><dd>Everything we keep about you on our side: your account, your requests, your Bible studies and our team’s notes.</dd>
         <dt>How long</dt><dd>Until you delete your account.</dd>
       </dl>
     </section>
@@ -157,16 +198,16 @@ const localePath = useLocalePath()
     <section class="service">
       <h3>Cloudflare</h3>
       <dl>
-        <dt>What for</dt><dd>Stores recordings: prayers recorded for you, and the narration of each devotion.</dd>
+        <dt>What for</dt><dd>Stores recordings: prayers and voice replies recorded for you, and the narration of each devotion.</dd>
         <dt>What it gets</dt><dd>The recordings, and nothing else about you.</dd>
-        <dt>How long</dt><dd>A prayer’s recording is deleted 30 days after it’s sent, unless you save it in the app.</dd>
+        <dt>How long</dt><dd>Prayers and voice replies are deleted 30 days after they’re sent, except prayers you save in the app.</dd>
       </dl>
     </section>
     <section class="service">
       <h3>ElevenLabs</h3>
       <dl>
-        <dt>What for</dt><dd>Removes background noise from prayers our team records for you, writes out their words, and reads devotions aloud.</dd>
-        <dt>What it gets</dt><dd>The recording of a prayer, which may mention your first name and what you asked prayer for. It never gets your phone number, your email or your account. ElevenLabs doesn’t use our recordings to train its AI.</dd>
+        <dt>What for</dt><dd>Removes background noise from prayers and voice replies our team records for you, writes out their words, and reads devotions aloud.</dd>
+        <dt>What it gets</dt><dd>The recording of a prayer or voice reply, which may mention your first name and what you wrote to us. It never gets your phone number, your email or your account. ElevenLabs doesn’t use our recordings to train its AI.</dd>
         <dt>How long</dt><dd>As long as ElevenLabs’ own policy sets.</dd>
       </dl>
     </section>
@@ -182,7 +223,7 @@ const localePath = useLocalePath()
       <h3>Google Firebase</h3>
       <dl>
         <dt>What for</dt><dd>Delivers notifications, and receives crash reports and usage statistics.</dd>
-        <dt>What it gets</dt><dd>Your phone’s notification address, crash reports and usage statistics, as described above. Never your name, your requests or your notes.</dd>
+        <dt>What it gets</dt><dd>Your phone’s notification address, the notifications we send you, crash reports and usage statistics, as described above. The title of a daily encouragement can include your first name. Firebase never gets the rest of your name, what you wrote in a request, or your notes.</dd>
         <dt>How long</dt><dd>Crash reports for 90 days, and usage statistics for 2 months.</dd>
       </dl>
     </section>
@@ -249,9 +290,9 @@ const localePath = useLocalePath()
   <h2>Deleting your information</h2>
   <p>
     In the app, go to <strong>You</strong>, then <strong>Settings</strong>, then
-    <strong>Delete my account</strong>. This deletes your account, your requests, the prayers recorded for
-    you, any request for a church to contact you, and the highlights and notes kept with your account. It
-    can’t be undone. What’s saved on your phone stays until you remove the app. You can also
+    <strong>Delete my account</strong>. This deletes your account, your requests, your Bible studies, the
+    prayers recorded for you, any request for a church to contact you, and the highlights and notes kept
+    with your account. It can’t be undone. What’s saved on your phone stays until you remove the app. You can also
     <NuxtLink :to="localePath('/delete-account')">ask us to delete your account</NuxtLink>.
   </p>
 

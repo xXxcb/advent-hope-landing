@@ -43,7 +43,7 @@ const localePath = useLocalePath()
   <h2>Prières et méditations</h2>
   <p>
     Les prières qui vous sont envoyées sont enregistrées par de vraies personnes de notre équipe. La voix
-    qui lit les méditations est créée par l’IA, et l’application l’indique.
+    qui lit les méditations est créée par l’IA.
   </p>
 
   <h2>Le texte biblique</h2>

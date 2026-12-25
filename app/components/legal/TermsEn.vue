@@ -40,7 +40,7 @@ const localePath = useLocalePath()
   <h2>Prayers and devotions</h2>
   <p>
     The prayers sent to you are recorded by real people on our team. The voice that reads devotions aloud
-    is made with AI, and the app says so.
+    is made with AI.
   </p>
 
   <h2>Bible text</h2>
