@@ -4,10 +4,10 @@ const localePath = useLocalePath()
 
 <template>
   <p class="lead">
-    Advent Hope is an app from a North Bay Adventist Church outreach ministry. It brings you a short
-    devotion each day, and lets you ask our prayer team for prayer, a call or a Bible study. This page
-    explains what we keep about you, who sees it, and how to delete it. It covers the Advent Hope app
-    and this website.
+    Advent Hope is an independent ministry run by Xandr Studios (“we”). It brings you a short devotion
+    each day, and lets you ask our prayer team for prayer, a call or a Bible study. This page explains
+    what we keep about you, who sees it, and how to delete it. It covers the Advent Hope app and this
+    website.
   </p>
 
   <section class="summary">
@@ -169,10 +169,13 @@ const localePath = useLocalePath()
 
   <h2>Who looks after the app</h2>
   <p>
-    Advent Hope is a ministry of North Bay Adventist Church. Xandr Studios built the app, owns it and
-    looks after it for us. It has an owner account on our team, which can open everything described on
-    this page, including your requests and Bible studies. It uses it only to run Advent Hope and to fix
-    problems.
+    Xandr Studios built Advent Hope, owns it and runs it, and is responsible for the information
+    described on this page. Seventh-day Adventist pastors and members serve on our team, but no church
+    owns or runs Advent Hope.
+  </p>
+  <p>
+    Xandr Studios has an owner account on the team, which can open everything described on this page,
+    including your requests and Bible studies. It uses it only to run Advent Hope and to fix problems.
   </p>
 
   <h2>Services we use</h2>
@@ -320,6 +323,6 @@ const localePath = useLocalePath()
   <h2>Contact us</h2>
   <p>
     Write to <LegalContact /> with any question about your privacy.<br>
-    Advent Hope, a North Bay Adventist Church outreach ministry, North Bay, Ontario, Canada.
+    Advent Hope, an independent ministry run by Xandr Studios, Canada.
   </p>
 </template>

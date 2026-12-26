@@ -4,9 +4,9 @@ const localePath = useLocalePath()
 
 <template>
   <p class="lead">
-    Ces conditions s’appliquent à l’application Advent Hope et à ce site. Advent Hope est offert par un
-    ministère de rayonnement de l’Église adventiste de North Bay (« nous »). En utilisant l’application,
-    vous les acceptez.
+    Ces conditions s’appliquent à l’application Advent Hope et à ce site. Advent Hope est un ministère
+    indépendant dirigé par Xandr Studios (« nous »). Il n’appartient à aucune Église et n’est dirigé par
+    aucune. En utilisant l’application, vous acceptez ces conditions.
   </p>
 
   <h2>Ce qu’est Advent Hope</h2>

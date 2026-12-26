@@ -4,9 +4,9 @@ const localePath = useLocalePath()
 
 <template>
   <p class="lead">
-    Advent Hope est une application d’un ministère de rayonnement de l’Église adventiste de North Bay.
-    Elle vous offre une courte méditation chaque jour et vous permet de demander à notre équipe de prière
-    une prière, un appel ou une étude biblique. Cette page explique ce que nous conservons à votre sujet,
+    Advent Hope est un ministère indépendant dirigé par Xandr Studios (« nous »). L’application vous
+    offre une courte méditation chaque jour et vous permet de demander à notre équipe de prière une
+    prière, un appel ou une étude biblique. Cette page explique ce que nous conservons à votre sujet,
     qui le voit et comment le supprimer. Elle s’applique à l’application Advent Hope et à ce site.
   </p>
 
@@ -186,10 +186,15 @@ const localePath = useLocalePath()
 
   <h2>Qui s’occupe de l’application</h2>
   <p>
-    Advent Hope est un ministère de l’Église adventiste de North Bay. Xandr Studios a créé l’application,
-    en est propriétaire et s’en occupe pour nous. Son compte de propriétaire dans notre équipe donne accès
-    à tout ce qui est décrit sur cette page, y compris vos demandes et vos études bibliques. Xandr Studios
-    s’en sert seulement pour faire fonctionner Advent Hope et corriger les problèmes.
+    Xandr Studios a créé Advent Hope, en est propriétaire, le dirige et est responsable des
+    renseignements décrits sur cette page. Des pasteurs et des membres de l’Église adventiste du septième
+    jour servent dans notre équipe, mais Advent Hope n’appartient à aucune Église et n’est dirigé par
+    aucune.
+  </p>
+  <p>
+    Le compte de propriétaire de Xandr Studios dans l’équipe donne accès à tout ce qui est décrit sur
+    cette page, y compris vos demandes et vos études bibliques. Xandr Studios s’en sert seulement pour
+    faire fonctionner Advent Hope et corriger les problèmes.
   </p>
 
   <h2>Les services que nous utilisons</h2>
@@ -343,7 +348,6 @@ const localePath = useLocalePath()
   <h2>Nous joindre</h2>
   <p>
     Écrivez à <LegalContact /> pour toute question sur votre vie privée.<br>
-    Advent Hope, un ministère de rayonnement de l’Église adventiste de North Bay, North Bay (Ontario),
-    Canada.
+    Advent Hope, un ministère indépendant dirigé par Xandr Studios, Canada.
   </p>
 </template>

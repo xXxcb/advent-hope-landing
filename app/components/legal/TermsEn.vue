@@ -4,8 +4,9 @@ const localePath = useLocalePath()
 
 <template>
   <p class="lead">
-    These terms are for using the Advent Hope app and this website. Advent Hope is run by a North Bay
-    Adventist Church outreach ministry (“we”). By using the app, you agree to them.
+    These terms are for using the Advent Hope app and this website. Advent Hope is an independent
+    ministry run by Xandr Studios (“we”). No church owns or runs it. By using the app, you agree to these
+    terms.
   </p>
 
   <h2>What Advent Hope is</h2>

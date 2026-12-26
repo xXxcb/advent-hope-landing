@@ -1,10 +1,10 @@
 {
   "nuxtSiteConfig": {
-    "description": "A short devotion to read or listen to each day, and a prayer team who will pray for you by name. From a North Bay Adventist Church outreach ministry, in English and French."
+    "description": "A short devotion to read or listen to each day, and a prayer team who will pray for you by name. From an independent ministry served by Seventh-day Adventists, in English and French."
   },
   "meta": {
     "title": "A little hope, every morning",
-    "description": "A short devotion to read or listen to each day, and a prayer team who will pray for you by name. From a North Bay Adventist Church outreach ministry, in English and French.",
+    "description": "A short devotion to read or listen to each day, and a prayer team who will pray for you by name. From an independent ministry served by Seventh-day Adventists, in English and French.",
     "downloadTitle": "Get Advent Hope"
   },
   "nav": {
@@ -74,12 +74,12 @@
   },
   "cta": {
     "title": "Start with today’s devotion.",
-    "body": "Did someone from a local Adventist church visit you? Scan the card they left, or download the app here.",
+    "body": "Were you given a card with a QR code? Scan it, or download the app here.",
     "soonTitle": "Coming soon to your phone.",
     "soonBody": "Advent Hope will be in the App Store and Google Play soon."
   },
   "footer": {
-    "copyright": "© {year} Advent Hope, a North Bay Adventist Church outreach ministry",
+    "copyright": "© {year} Advent Hope, an independent ministry served by Seventh-day Adventist pastors and members",
     "otherLanguage": "Français",
     "label": "Site",
     "support": "Support",

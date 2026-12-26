@@ -11,7 +11,7 @@ defineOgImage('Dawn', { title: t('legal.privacyTitle'), description: t('legal.pr
 </script>
 
 <template>
-  <LegalPage :title="t('legal.privacyTitle')" updated="2026-12-25">
+  <LegalPage :title="t('legal.privacyTitle')" updated="2026-12-26">
     <LegalPrivacyFr v-if="locale === 'fr'" />
     <LegalPrivacyEn v-else />
   </LegalPage>

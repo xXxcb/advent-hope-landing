@@ -82,7 +82,7 @@ export default defineNuxtConfig({
       url: SITE_URL,
       logo: '/icon-512.png',
       email: 'hello@getadventhope.app',
-      parentOrganization: { '@type': 'Organization', 'name': 'North Bay Adventist Church' },
+      parentOrganization: { '@type': 'Organization', 'name': 'Xandr Studios' },
     },
   },
 

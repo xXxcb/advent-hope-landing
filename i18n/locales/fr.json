@@ -1,10 +1,10 @@
 {
   "nuxtSiteConfig": {
-    "description": "Une courte méditation à lire ou à écouter chaque jour, et une équipe de prière qui priera pour vous, par votre nom. Une application d’un ministère de rayonnement de l’Église adventiste de North Bay, en français et en anglais."
+    "description": "Une courte méditation à lire ou à écouter chaque jour, et une équipe de prière qui priera pour vous, par votre nom. Un ministère indépendant où servent des adventistes du septième jour, en français et en anglais."
   },
   "meta": {
     "title": "Un peu d’espérance, chaque matin",
-    "description": "Une courte méditation à lire ou à écouter chaque jour, et une équipe de prière qui priera pour vous, par votre nom. Une application d’un ministère de rayonnement de l’Église adventiste de North Bay, en français et en anglais.",
+    "description": "Une courte méditation à lire ou à écouter chaque jour, et une équipe de prière qui priera pour vous, par votre nom. Un ministère indépendant où servent des adventistes du septième jour, en français et en anglais.",
     "downloadTitle": "Obtenir Advent Hope"
   },
   "nav": {
@@ -74,12 +74,12 @@
   },
   "cta": {
     "title": "Commencez par la méditation du jour.",
-    "body": "Quelqu’un d’une Église adventiste de votre région vous a rendu visite ? Scannez la carte qu’on vous a laissée, ou téléchargez l’application ici.",
+    "body": "Vous a-t-on remis une carte avec un code QR ? Scannez-la, ou téléchargez l’application ici.",
     "soonTitle": "Bientôt sur votre téléphone.",
     "soonBody": "Advent Hope sera bientôt dans l’App Store et sur Google Play."
   },
   "footer": {
-    "copyright": "© {year} Advent Hope, un ministère de rayonnement de l’Église adventiste de North Bay",
+    "copyright": "© {year} Advent Hope, un ministère indépendant où servent des pasteurs et des membres de l’Église adventiste du septième jour",
     "otherLanguage": "English",
     "label": "Site",
     "support": "Assistance",

@@ -54,7 +54,7 @@ The [Nuxt SEO](https://nuxtseo.com) modules write these when the site is built (
 - Head tags (`nuxt-seo-utils`, with `@nuxtjs/i18n`): the title template (“Privacy policy · Advent
   Hope”), canonical links, Open Graph and Twitter tags, and `og:locale`.
 - Schema.org data (`nuxt-schema-org`): the WebSite, each WebPage, and Advent Hope as an Organization
-  run by North Bay Adventist Church (`schemaOrg.identity`).
+  run by Xandr Studios (`schemaOrg.identity`).
 - Share images (`nuxt-og-image`): a 1200 × 630 PNG per page and language, drawn by
   `app/components/OgImage/Dawn.takumi.vue`. Each page picks its text with `defineOgImage()`.
 - `nuxt-link-checker` reports broken links between pages during the build.
