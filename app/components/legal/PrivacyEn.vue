@@ -84,6 +84,10 @@ const localePath = useLocalePath()
     The recording is deleted 30 days after it’s sent, unless you save it in the app. The words of the
     prayer stay with your request.
   </p>
+  <p>
+    We also keep whether you liked a prayer or said thank you for it, and how many times you played it.
+    Our team can see this.
+  </p>
 
   <h2>If you ask a church to contact you</h2>
   <p>

@@ -92,6 +92,10 @@ const localePath = useLocalePath()
     deux pour nous. L’enregistrement est supprimé 30 jours après son envoi, sauf si vous le gardez dans
     l’application. Les mots de la prière restent avec votre demande.
   </p>
+  <p>
+    Nous gardons aussi le fait que vous avez aimé une prière ou dit merci pour elle, et combien de fois
+    vous l’avez écoutée. Notre équipe peut le voir.
+  </p>
 
   <h2>Si vous demandez qu’une Église vous contacte</h2>
   <p>
